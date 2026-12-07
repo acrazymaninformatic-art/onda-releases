@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "build": 1,
+  "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.0/onda-1.0.0.apk",
+  "web": {
+    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.0/onda-web-1.0.0.zip",
+    "version": "1.0.0",
+    "minBuild": 1
+  },
+  "notes": "- Primera versión de Onda para Android, con la misma interfaz que en el ordenador\n- Configuración inicial guiada y animada\n- Isla dinámica: lo que suena flota sobre otras apps cuando sales de Onda\n- Actualizaciones obligatorias\n- Widget, ajuste rápido, Android Auto y controles en la pantalla de bloqueo\n- Sincronización con Google Drive y \"continuar en otro dispositivo\""
+}
