@@ -1,11 +1,11 @@
 {
-  "version": "1.0.5",
-  "build": 4,
-  "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.4/onda-1.0.4.apk",
+  "version": "1.0.6",
+  "build": 5,
+  "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.6/onda-1.0.6.apk",
   "web": {
-    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.5/onda-web-1.0.5.zip",
-    "version": "1.0.5",
-    "minBuild": 4
+    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.6/onda-web-1.0.6.zip",
+    "version": "1.0.6",
+    "minBuild": 5
   },
-  "notes": "Ecualizador fluido al arrastrar las bandas. Wrapped adaptado al móvil y en español."
+  "notes": "El reproductor de YouTube Music ya no se ve nunca detrás de Onda al abrir o recargar."
 }
