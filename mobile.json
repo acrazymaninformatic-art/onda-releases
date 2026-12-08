@@ -1,11 +1,11 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "build": 3,
   "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.2/onda-1.0.2.apk",
   "web": {
-    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.2/onda-web-1.0.2.zip",
-    "version": "1.0.2",
+    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.3/onda-web-1.0.3.zip",
+    "version": "1.0.3",
     "minBuild": 3
   },
-  "notes": "Artists show properly, music keeps playing in the background, the player has every control and hides when you leave it alone, Settings is one tap away, smoother launch."
+  "notes": "Smoother: Now Playing opens and closes without stutter, faster Home and scrolling. Fixes: artist names, recommendation menu, lyrics tools, speed menu, translations. Your shared settings now sync through Google Drive."
 }
