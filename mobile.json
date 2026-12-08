@@ -1,11 +1,11 @@
 {
-  "version": "1.0.6",
+  "version": "1.0.7",
   "build": 5,
   "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.6/onda-1.0.6.apk",
   "web": {
-    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.6/onda-web-1.0.6.zip",
-    "version": "1.0.6",
+    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.7/onda-web-1.0.7.zip",
+    "version": "1.0.7",
     "minBuild": 5
   },
-  "notes": "El reproductor de YouTube Music ya no se ve nunca detrás de Onda al abrir o recargar."
+  "notes": "Todo en español, filas de canciones más claras y menos tirones al abrir Ajustes, Inicio y el reproductor."
 }
