@@ -1,11 +1,11 @@
 {
-  "version": "1.0.2",
-  "build": 3,
-  "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.2/onda-1.0.2.apk",
+  "version": "1.0.4",
+  "build": 4,
+  "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.4/onda-1.0.4.apk",
   "web": {
-    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.2/onda-web-1.0.2.zip",
-    "version": "1.0.2",
-    "minBuild": 3
+    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.4/onda-web-1.0.4.zip",
+    "version": "1.0.4",
+    "minBuild": 4
   },
-  "notes": "Artists show properly, music keeps playing in the background, the player has every control and hides when you leave it alone, Settings is one tap away, smoother launch."
+  "notes": "No more update loop, a smooth logo at launch, plus everything from 1.0.3: smoother Now Playing, Home and scrolling, visual fixes and settings synced through Google Drive."
 }
