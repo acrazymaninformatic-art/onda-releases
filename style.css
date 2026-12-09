@@ -60,7 +60,9 @@ main { position: relative; z-index: 2; }
   border: 1px solid var(--line); box-shadow: inset 0 1px 0 rgb(236 235 228 / 0.08), 0 18px 40px -18px rgb(0 0 0 / 0.6);
   transition: transform 450ms var(--ease-out), opacity 300ms;
 }
-.bar.away { transform: translateY(calc(-100% - 24px)); opacity: 0; }
+.bar.away { transform: translateY(calc(-100% - 24px)); opacity: 0; pointer-events: none; }
+.bar.scrolled { background: rgb(23 24 20 / 0.82); }
+.bar { transition: transform 520ms var(--ease-out), opacity 320ms, background 300ms; }
 .brand { position: relative; display: flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; text-decoration: none; font-weight: 700; font-stretch: 118%; letter-spacing: -0.01em; }
 .brand img { width: 26px; height: 26px; margin: 3px; }
 .brand-ring { position: absolute; left: 0; top: 50%; translate: 0 -50%; width: 32px; height: 32px; rotate: -90deg; }
@@ -165,8 +167,8 @@ main { position: relative; z-index: 2; }
 /* Galleries: a pinned row that turns like a record shelf */
 .gallery { position: relative; padding-bottom: 12vh; }
 .gallery-pin { height: 100vh; height: 100svh; display: flex; align-items: center; overflow: hidden; perspective: 1400px; }
-.gallery-track { display: flex; gap: clamp(24px, 4vw, 64px); padding: 0 calc(50vw - var(--w) / 2); will-change: transform; transform-style: preserve-3d; }
-.gallery-desk { --w: min(78vw, 1100px); }
+.gallery-track { display: flex; gap: clamp(20px, 3vw, 44px); padding: 0 calc(50vw - var(--w) / 2); will-change: transform; transform-style: preserve-3d; }
+.gallery-desk { --w: min(64vw, calc((100svh - 230px) * 1.6), 1040px); }
 .gallery-phone { --w: min(40vh, 340px); }
 .shot { margin: 0; flex: none; width: var(--w); transform-style: preserve-3d; }
 .frame { border-radius: 14px; overflow: hidden; background: var(--groove); border: 1px solid var(--line); box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.8), 0 0 0 1px rgb(0 0 0 / 0.4); }
@@ -198,7 +200,7 @@ main { position: relative; z-index: 2; }
   .gallery-pin { height: auto; padding: 10vh 0 4vh; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; perspective: none; }
   .gallery-pin::-webkit-scrollbar { display: none; }
   .gallery-track { padding: 0 calc(50vw - var(--w) / 2); }
-  .gallery-desk { --w: 86vw; }
+  .gallery-desk { --w: 78vw; }
   .gallery-phone { --w: 62vw; }
   .shot { scroll-snap-align: center; }
   .dl { width: 100%; }
@@ -218,3 +220,18 @@ main { position: relative; z-index: 2; }
   .reveal-title .ink { clip-path: none; }
 }
 .dl-row::before { content: ""; position: absolute; inset: -40px 0; z-index: -1; background: radial-gradient(60% 70% at 50% 50%, rgb(13 14 11 / 0.85), rgb(13 14 11 / 0)); pointer-events: none; }
+
+/* lo que trae: a quiet backdrop so the equalizer below never fights the list */
+.features-inner { position: relative; isolation: isolate; }
+.features-inner::before { content: ""; position: absolute; inset: -8vh -6vw; z-index: -1; pointer-events: none; background: radial-gradient(60% 55% at 50% 45%, rgb(13 14 11 / 0.88), rgb(13 14 11 / 0)); }
+
+/* needle drop: each track gets a play-head that runs along its line as it appears */
+.tracklist li { position: relative; }
+.tracklist li::after { content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: 100%; background: var(--lime); transform-origin: left; transform: scaleX(var(--played, 0)); opacity: 0.9; }
+.tracklist li .tl-dot { position: absolute; top: -4px; left: 0; width: 7px; height: 7px; margin-left: -3px; border-radius: 50%; background: var(--lime); opacity: 0; }
+
+/* the closing title bounces like an equalizer */
+.end h2 .ch { display: inline-block; transform-origin: 50% 100%; }
+@media (max-width: 700px) {
+  .features-inner::before { inset: -4vh -6vw; background: linear-gradient(180deg, rgb(13 14 11 / 0), rgb(13 14 11 / 0.92) 12%, rgb(13 14 11 / 0.92) 88%, rgb(13 14 11 / 0)); }
+}

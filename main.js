@@ -39,21 +39,21 @@ for (const a of document.querySelectorAll('a[href^="#"]')) {
 /* ---------------------------------------------------------------- the scene */
 const STATES = {
   //            shape                                                   camera (relative)           look            shift
-  hero:           { unroll: 0, wave: 0, blend: 0, screen: 0, phone: 0, dim: 0,    cx: 0,    cy: 3.6, cz: 6.2, lx: 0,    ly: -0.2, lz: 0, ox: 2.3, my: 2.6 },
-  what:           { unroll: 0, wave: 0, blend: 0, screen: 0, phone: 0, dim: 0,    cx: -1.4, cy: 1.4, cz: 4.4, lx: 0,    ly: 0,    lz: 0, ox: 2.7, my: 1.6 },
-  sources:        { unroll: 1, wave: 0.7, blend: 0, screen: 0, phone: 0, dim: 0,  cx: -3.0, cy: 2.5, cz: 7.2, lx: 0.4,  ly: 0,    lz: 0, ox: -2.9, my: 1.5 },
-  dj:             { unroll: 1, wave: 1, blend: 0.5, screen: 0, phone: 0, dim: 0,  cx: 3.6,  cy: 1.5, cz: 6.0, lx: -0.4, ly: 0.1,  lz: 0, ox: 2.7, my: 1.5 },
-  features:       { unroll: 1, wave: 0.5, blend: 1, screen: 0, phone: 0, dim: 0.93, cx: 0,  cy: 6.2, cz: 5.6, lx: 0,    ly: 0,    lz: 0, ox: 0, my: 1.2 },
-  desktop:        { unroll: 1, wave: 0, blend: 1, screen: 1, phone: 0, dim: 0,    cx: 0,    cy: 0.2, cz: 10.4, lx: 0,    ly: 2,    lz: 0, ox: 2.7, my: 0.5 },
-  desktopGallery: { unroll: 1, wave: 0, blend: 1, screen: 1, phone: 0, dim: 0.96,  cx: 0,    cy: 0,   cz: 12,  lx: 0,    ly: 2,    lz: 0, ox: 0, my: 0 },
-  mobile:         { unroll: 1, wave: 0, blend: 1, screen: 1, phone: 1, dim: 0,    cx: 0.6,  cy: 0.1, cz: 6.6, lx: 0,    ly: 2,    lz: 0, ox: -1.9, my: 0.2 },
-  mobileGallery:  { unroll: 1, wave: 0, blend: 1, screen: 1, phone: 1, dim: 0.96,  cx: 0,    cy: 0,   cz: 9,   lx: 0,    ly: 2,    lz: 0, ox: 0, my: 0 },
-  end:            { unroll: 0, wave: 0, blend: 0, screen: 0, phone: 0, dim: 0.55, cx: 0,    cy: 6.6, cz: 2.4, lx: 0,    ly: 0,    lz: 0, ox: 0, my: 0.4 },
+  hero:           { unroll: 0, wave: 0, blend: 0, screen: 0, phone: 0, dim: 0,    cx: 0,    cy: 3.6, cz: 6.2, lx: 0,    ly: -0.2, lz: 0, ox: 2.3, my: 2.6, five: 0, bars: 0, spin: 1 },
+  what:           { unroll: 0, wave: 0, blend: 0, screen: 0, phone: 0, dim: 0,    cx: -1.4, cy: 1.1, cz: 4.0, lx: 0,    ly: 0,    lz: 0, ox: 2.7, my: 1.6, five: 0, bars: 0, spin: 0.45 },
+  sources:        { unroll: 1, wave: 0.8, blend: 0, screen: 0, phone: 0, dim: 0,  cx: -1.2, cy: 3.4, cz: 7.6, lx: 0.6,  ly: 0,    lz: 0, ox: -2.3, my: 1.5, five: 1, bars: 0, spin: 0 },
+  dj:             { unroll: 1, wave: 1, blend: 0.5, screen: 0, phone: 0, dim: 0,  cx: 3.6,  cy: 1.5, cz: 6.0, lx: -0.4, ly: 0.1,  lz: 0, ox: 2.7, my: 1.5, five: 0, bars: 0, spin: 0 },
+  features:       { unroll: 1, wave: 0, blend: 1, screen: 0, phone: 0, dim: 0.45, cx: 0,  cy: -1.6, cz: 9.5, lx: 0,    ly: 3.4,    lz: 0, ox: 0, my: 0, five: 0, bars: 1, spin: 0 },
+  desktop:        { unroll: 1, wave: 0, blend: 1, screen: 1, phone: 0, dim: 0,    cx: 0,    cy: 0.2, cz: 10.4, lx: 0,    ly: 2,    lz: 0, ox: 2.7, my: 0.5, five: 0, bars: 0, spin: 0 },
+  desktopGallery: { unroll: 1, wave: 0, blend: 1, screen: 1, phone: 0, dim: 0.96,  cx: 0,    cy: 0,   cz: 12,  lx: 0,    ly: 2,    lz: 0, ox: 0, my: 0, five: 0, bars: 0, spin: 0 },
+  mobile:         { unroll: 1, wave: 0, blend: 1, screen: 1, phone: 1, dim: 0,    cx: 0.6,  cy: 0.1, cz: 6.6, lx: 0,    ly: 2,    lz: 0, ox: -1.9, my: 0.2, five: 0, bars: 0, spin: 0 },
+  mobileGallery:  { unroll: 1, wave: 0, blend: 1, screen: 1, phone: 1, dim: 0.96,  cx: 0,    cy: 0,   cz: 9,   lx: 0,    ly: 2,    lz: 0, ox: 0, my: 0, five: 0, bars: 0, spin: 0 },
+  end:            { unroll: 0, wave: 0, blend: 0, screen: 0, phone: 0, dim: 0.55, cx: 0,    cy: 6.6, cz: 2.4, lx: 0,    ly: 0,    lz: 0, ox: 0, my: 0.4, five: 0, bars: 0, spin: 2.6 },
 }
 const FIELDS = Object.keys(STATES.hero)
 
 const VERT = /* glsl */ `
-  uniform float uTime, uIntro, uUnroll, uWave, uBlend, uScreen, uPhone, uDim, uScale, uSpin, uGX, uFog;
+  uniform float uTime, uIntro, uUnroll, uWave, uBlend, uScreen, uPhone, uDim, uScale, uSpin, uGX, uFog, uFive, uBars;
   attribute vec2 aUV;
   attribute float aRand;
   attribute vec3 aColA;
@@ -84,8 +84,24 @@ const VERT = /* glsl */ `
     float own = lane < 0.0 ? wA : wB;
     float y = mix(wA, mix(own, (wA + wB) * 0.5, smoothstep(0.5, 1.0, uBlend)), smoothstep(0.0, 0.3, uBlend));
     y *= uWave * (0.3 + 0.7 * calm);
+    z += lane * apart * 0.85;
+    // five sources: five thin ribbons, each with its own rhythm, that join into a single queue
+    float l5 = floor(uv.y * 5.0);
+    float join = smoothstep(-4.2, 2.6, x);
+    float own5 = sin(x * (0.9 + l5 * 0.33) + uTime * (0.9 + l5 * 0.25) + l5 * 1.7) * 0.32 + (l5 - 2.0) * 0.55 * (1.0 - join);
+    float y5 = mix(own5, sin(x * 1.1 + uTime * 1.2) * 0.3, join);
+    float z5 = mix((l5 - 2.0) * 1.25 + (fract(uv.y * 5.0) - 0.5) * 0.45, (uv.y - 0.5) * 0.9, join);
+    y = mix(y, y5 * mix(1.0, 0.4 + 0.6 * calm, join), uFive);
+    z = mix(z, z5, uFive);
     crest = clamp(y * 2.2, 0.0, 1.0);
-    return vec3(x, y, z + lane * apart * 0.85);
+    return vec3(x, y, z);
+  }
+  vec3 bars(vec2 uv, out float top) {
+    float n = 28.0;
+    float col = floor(uv.x * n);
+    float h = 0.35 + 2.6 * pow(abs(sin(uTime * (1.1 + fract(col * 0.37) * 1.6) + col * 0.9)), 1.6) * (0.55 + 0.45 * sin(col * 0.45 + 1.0));
+    top = uv.y;
+    return vec3((col - n * 0.5 + 0.5) * 0.31 + (fract(uv.x * n) - 0.5) * 0.2, (1.0 - uv.y) * h, (fract(aRand * 5.31) - 0.5) * 0.24);
   }
   vec3 screen(vec2 uv) { return vec3((uv.x - 0.5) * 6.4, 2.0 + (0.5 - uv.y) * 4.0, 0.0); }
   // the phone is the same grid turned on its side: columns become rows
@@ -98,6 +114,9 @@ const VERT = /* glsl */ `
     float tP = stage(uPhone, aRand);
     vec3 p = mix(disc(aUV), sheet(aUV, crest), tU);
     p.y += sin(tU * PI) * (0.7 + aRand * 0.9);
+    float barTop;
+    float tB = stage(uBars, aRand);
+    p = mix(p, bars(aUV, barTop), tB);
     p = mix(p, screen(aUV), tS);
     p.z += sin(tS * PI) * (aRand - 0.3) * 1.6;
     p = mix(p, phone(aUV), tP);
@@ -113,6 +132,7 @@ const VERT = /* glsl */ `
     gl_Position = projectionMatrix * mv;
 
     float gap = mix(0.036, 9.0 / uGX, tU);
+    gap = mix(gap, 0.034, tB);
     gap = mix(gap, 6.4 / uGX, tS);
     gap = mix(gap, 4.23 / uGX, tP);
     gl_PointSize = clamp(gap * 1.08 * uScale / -mv.z, 1.0, 48.0);
@@ -121,7 +141,8 @@ const VERT = /* glsl */ `
     vec3 lime = vec3(0.831, 0.878, 0.624);
     vec3 c = bone * (0.62 + aRand * 0.3);
     c = mix(c, lime, (1.0 - tU) * step(aUV.y, 0.07));
-    c = mix(c, lime, crest * tU * (1.0 - tS));
+    c = mix(c, lime, crest * tU * (1.0 - tS) * (1.0 - tB));
+    c = mix(c, mix(bone * 0.7, lime, 1.0 - barTop), tB);
     c = mix(c, aColA, tS);
     c = mix(c, aColB, tP);
     vColor = c;
@@ -203,7 +224,7 @@ async function startScene() {
 
   const uniforms = {
     uTime: { value: 0 }, uIntro: { value: reduce ? 1 : 0 }, uUnroll: { value: 0 }, uWave: { value: 0 }, uBlend: { value: 0 },
-    uScreen: { value: 0 }, uPhone: { value: 0 }, uDim: { value: 0 }, uScale: { value: 1 }, uSpin: { value: 0 }, uGX: { value: GX }, uFog: { value: 1 },
+    uScreen: { value: 0 }, uPhone: { value: 0 }, uDim: { value: 0 }, uScale: { value: 1 }, uSpin: { value: 0 }, uGX: { value: GX }, uFog: { value: 1 }, uFive: { value: 0 }, uBars: { value: 0 },
   }
   const mat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms, transparent: true, depthWrite: false, depthTest: false })
   const points = new THREE.Points(geo, mat)
@@ -275,7 +296,13 @@ async function startScene() {
     pointer.sx += (pointer.x - pointer.sx) * (1 - Math.exp(-dt * 2.5))
     pointer.sy += (pointer.y - pointer.sy) * (1 - Math.exp(-dt * 2.5))
 
-    if (!reduce) { uniforms.uTime.value += dt; uniforms.uSpin.value += dt * 0.14 * (1 - cur.unroll) }
+    if (!reduce) {
+      uniforms.uTime.value += dt
+      const scratch = lenis ? Math.max(-60, Math.min(60, lenis.velocity)) * 0.012 : 0
+      uniforms.uSpin.value += (dt * 0.35 * cur.spin + scratch) * (1 - cur.unroll)
+    }
+    uniforms.uFive.value = cur.five
+    uniforms.uBars.value = cur.bars
     uniforms.uUnroll.value = cur.unroll
     uniforms.uWave.value = cur.wave
     uniforms.uBlend.value = cur.blend
@@ -321,6 +348,62 @@ for (const h of document.querySelectorAll('.reveal-title')) {
     .to(stylus, { x: () => ink.offsetWidth, duration: 0.95, ease: 'power2.inOut' }, 0)
     .fromTo(ink, { clipPath: 'inset(-0.2em 100% -0.2em 0)' }, { clipPath: 'inset(-0.2em 0% -0.2em 0)', duration: 0.95, ease: 'power2.inOut' }, 0)
     .to(stylus, { opacity: 0, duration: 0.25, ease: 'power1.in' }, 0.9)
+}
+
+// the five sources fly in from their own lanes and line up in one queue
+if (!reduce) {
+  gsap.from('.source-list li', {
+    x: (i) => [-140, 90, -60, 130, -110][i % 5], y: (i) => [-50, 40, -30, 60, 20][i % 5], rotation: (i) => [-8, 6, -4, 9, -6][i % 5],
+    opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.09,
+    scrollTrigger: { trigger: '.source-list', start: 'top 85%', once: true },
+  })
+}
+
+// needle drop: a play-head runs along each track of the list, its number spins like a counter before it lands
+const SCRAMBLE = 'AB1234'
+for (const [i, li] of [...document.querySelectorAll('.tracklist li')].entries()) {
+  if (reduce) break
+  const dot = document.createElement('span')
+  dot.className = 'tl-dot'
+  dot.setAttribute('aria-hidden', 'true')
+  li.append(dot)
+  const num = li.querySelector('.tl-n')
+  const final = num.textContent
+  const played = { v: 0 }
+  gsap.set(li, { opacity: 0.25 })
+  gsap.timeline({ scrollTrigger: { trigger: '.tracklist', start: 'top 78%', once: true }, delay: (i % 4) * 0.14 + (i >= 4 ? 0.07 : 0) })
+    .to(li, { opacity: 1, duration: 0.5, ease: 'power2.out' }, 0)
+    .set(dot, { opacity: 1 }, 0)
+    .to(played, { v: 1, duration: 0.9, ease: 'power2.inOut', onUpdate: () => {
+      li.style.setProperty('--played', String(played.v))
+      dot.style.transform = `translateX(${played.v * li.offsetWidth}px)`
+    } }, 0)
+    .to(dot, { opacity: 0, duration: 0.25 }, 0.8)
+    .to(li, { '--played': 0, duration: 0.6, ease: 'power1.in' }, 1.1)
+    .to({}, { duration: 0.45, onUpdate: function () {
+      num.textContent = this.progress() < 1 ? SCRAMBLE[(Math.random() * 2) | 0] + SCRAMBLE[2 + ((Math.random() * 4) | 0)] : final
+    }, onComplete: () => { num.textContent = final } }, 0)
+}
+
+// the closing title jumps like the bars of an equalizer, a few beats at 120 bpm, then rests
+{
+  const h = document.querySelector('.eq-title')
+  const text = h.textContent
+  h.textContent = ''
+  for (const ch of text) {
+    const span = document.createElement('span')
+    span.className = 'ch'
+    span.setAttribute('aria-hidden', 'true')
+    span.textContent = ch === ' ' ? ' ' : ch
+    h.append(span)
+  }
+  if (!reduce) {
+    const chars = h.querySelectorAll('.ch')
+    gsap.timeline({ scrollTrigger: { trigger: h, start: 'top 80%', once: true } })
+      .from(chars, { scaleY: 0.08, opacity: 0, duration: 0.9, ease: 'elastic.out(1, 0.5)', stagger: { each: 0.035, from: 'center' } })
+      .to(chars, { scaleY: () => 0.72 + Math.random() * 0.5, duration: 0.25, ease: 'power2.out', yoyo: true, repeat: 5, stagger: { each: 0.02, from: 'random' } }, 0.7)
+      .to(chars, { scaleY: 1, duration: 0.3, ease: 'power2.out' })
+  }
 }
 
 // galleries: a pinned shelf on wide screens (each capture turns toward you as it passes the centre),
@@ -372,14 +455,21 @@ gsap.ticker.add(() => { for (const g of shelves) { const r = g.getBoundingClient
 
 // header: away while reading down, back when scrolling up; its ring is how far through the record you are
 const bar = document.getElementById('bar')
+// it only changes its mind after a real stretch of scrolling one way (smooth scrolling moves in tiny steps)
 let lastY = 0
+let dir = 0
+let anchor = 0
 const onScroll = () => {
   const y = lenis ? lenis.animatedScroll : scrollY
   const max = document.documentElement.scrollHeight - innerHeight
   bar.style.setProperty('--ring', String(116.2 * (1 - Math.min(1, y / Math.max(1, max)))))
-  bar.classList.toggle('away', y > lastY + 4 && y > innerHeight * 0.8)
-  if (y < lastY - 4 || y < innerHeight * 0.8) bar.classList.remove('away')
+  bar.classList.toggle('scrolled', y > 40)
+  const d = y - lastY
   lastY = y
+  if (d !== 0 && Math.sign(d) !== dir) { dir = Math.sign(d); anchor = y }
+  if (y < innerHeight * 0.8) bar.classList.remove('away')
+  else if (dir > 0 && y - anchor > 140) bar.classList.add('away')
+  else if (dir < 0 && anchor - y > 50) bar.classList.remove('away')
 }
 if (lenis) lenis.on('scroll', onScroll)
 else addEventListener('scroll', onScroll, { passive: true })
