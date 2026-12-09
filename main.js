@@ -1,0 +1,454 @@
+/**
+ * Onda: the scroll is the stylus.
+ * One field of particles plays the whole page: a vinyl that unrolls into a ribbon, the ribbon ripples
+ * as a sound wave, two waves meet (the DJ blend), the wave stands up and its particles take the colours
+ * of the real app (Windows), then fold into a phone (Android), and finally wind back into the record.
+ * Every particle keeps one (u, v) for its whole life, so each shape is the same grid seen differently.
+ */
+import * as THREE from 'three'
+
+const { gsap, ScrollTrigger, Lenis } = window
+gsap.registerPlugin(ScrollTrigger)
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+const small = () => innerWidth <= 760
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches
+const REPO = 'acrazymaninformatic-art/onda-releases'
+
+/* ---------------------------------------------------------------- smooth scroll */
+let lenis = null
+if (!reduce) {
+  lenis = new Lenis({ lerp: 0.09, smoothWheel: true, syncTouch: false })
+  lenis.on('scroll', ScrollTrigger.update)
+  window.__lenis = lenis
+  gsap.ticker.add((t) => lenis.raf(t * 1000))
+  gsap.ticker.lagSmoothing(0)
+}
+for (const a of document.querySelectorAll('a[href^="#"]')) {
+  a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href')
+    const el = id === '#top' ? 0 : document.querySelector(id)
+    if (el === null) return
+    e.preventDefault()
+    if (lenis) lenis.scrollTo(el, { duration: 1.8 })
+    else if (el === 0) scrollTo(0, 0)
+    else el.scrollIntoView()
+  })
+}
+
+/* ---------------------------------------------------------------- the scene */
+const STATES = {
+  //            shape                                                   camera (relative)           look            shift
+  hero:           { unroll: 0, wave: 0, blend: 0, screen: 0, phone: 0, dim: 0,    cx: 0,    cy: 3.6, cz: 6.2, lx: 0,    ly: -0.2, lz: 0, ox: 2.3, my: 2.6 },
+  what:           { unroll: 0, wave: 0, blend: 0, screen: 0, phone: 0, dim: 0,    cx: -1.4, cy: 1.4, cz: 4.4, lx: 0,    ly: 0,    lz: 0, ox: 2.7, my: 1.6 },
+  sources:        { unroll: 1, wave: 0.7, blend: 0, screen: 0, phone: 0, dim: 0,  cx: -3.0, cy: 2.5, cz: 7.2, lx: 0.4,  ly: 0,    lz: 0, ox: -2.9, my: 1.5 },
+  dj:             { unroll: 1, wave: 1, blend: 0.5, screen: 0, phone: 0, dim: 0,  cx: 3.6,  cy: 1.5, cz: 6.0, lx: -0.4, ly: 0.1,  lz: 0, ox: 2.7, my: 1.5 },
+  features:       { unroll: 1, wave: 0.5, blend: 1, screen: 0, phone: 0, dim: 0.93, cx: 0,  cy: 6.2, cz: 5.6, lx: 0,    ly: 0,    lz: 0, ox: 0, my: 1.2 },
+  desktop:        { unroll: 1, wave: 0, blend: 1, screen: 1, phone: 0, dim: 0,    cx: 0,    cy: 0.2, cz: 10.4, lx: 0,    ly: 2,    lz: 0, ox: 2.7, my: 0.5 },
+  desktopGallery: { unroll: 1, wave: 0, blend: 1, screen: 1, phone: 0, dim: 0.96,  cx: 0,    cy: 0,   cz: 12,  lx: 0,    ly: 2,    lz: 0, ox: 0, my: 0 },
+  mobile:         { unroll: 1, wave: 0, blend: 1, screen: 1, phone: 1, dim: 0,    cx: 0.6,  cy: 0.1, cz: 6.6, lx: 0,    ly: 2,    lz: 0, ox: -1.9, my: 0.2 },
+  mobileGallery:  { unroll: 1, wave: 0, blend: 1, screen: 1, phone: 1, dim: 0.96,  cx: 0,    cy: 0,   cz: 9,   lx: 0,    ly: 2,    lz: 0, ox: 0, my: 0 },
+  end:            { unroll: 0, wave: 0, blend: 0, screen: 0, phone: 0, dim: 0.55, cx: 0,    cy: 6.6, cz: 2.4, lx: 0,    ly: 0,    lz: 0, ox: 0, my: 0.4 },
+}
+const FIELDS = Object.keys(STATES.hero)
+
+const VERT = /* glsl */ `
+  uniform float uTime, uIntro, uUnroll, uWave, uBlend, uScreen, uPhone, uDim, uScale, uSpin, uGX, uFog;
+  attribute vec2 aUV;
+  attribute float aRand;
+  attribute vec3 aColA;
+  attribute vec3 aColB;
+  varying vec3 vColor;
+  varying float vAlpha;
+  varying float vSquare;
+  const float PI = 3.14159265;
+
+  // each particle starts a change a little after its neighbours: shapes flow instead of popping
+  float stage(float s, float d) { float t = clamp(s * 1.6 - d * 0.6, 0.0, 1.0); return t * t * (3.0 - 2.0 * t); }
+
+  vec3 disc(vec2 uv) {
+    // each particle slides along its ring, so the rings read as grooves rather than spokes
+    float a = (uv.x + (fract(aRand * 13.7) - 0.5) / uGX) * 2.0 * PI + uSpin;
+    float r = mix(0.55, 2.7, uv.y) + sin(uv.y * 280.0) * 0.008;
+    return vec3(cos(a) * r, (aRand - 0.5) * 0.03, sin(a) * r);
+  }
+  vec3 sheet(vec2 uv, out float crest) {
+    float x = (uv.x - 0.5) * 9.0;
+    float z = (uv.y - 0.5) * 5.0;
+    float calm = smoothstep(4.6, 1.6, abs(x));
+    float wA = sin(x * 1.15 + uTime * 1.3) * 0.42 + sin(z * 1.9 - uTime * 0.9) * 0.14 + sin((x * 0.7 + z) * 1.4 + uTime * 0.6) * 0.1;
+    float wB = sin(x * 2.4 - uTime * 1.9) * 0.3 * cos(z * 0.9 + uTime * 0.4) + sin(x * 0.55 + uTime * 0.5) * 0.32;
+    // the DJ blend: one wave splits into two songs (lanes), then they meet in a single line
+    float lane = uv.y < 0.5 ? -1.0 : 1.0;
+    float apart = sin(clamp(uBlend, 0.0, 1.0) * PI);
+    float own = lane < 0.0 ? wA : wB;
+    float y = mix(wA, mix(own, (wA + wB) * 0.5, smoothstep(0.5, 1.0, uBlend)), smoothstep(0.0, 0.3, uBlend));
+    y *= uWave * (0.3 + 0.7 * calm);
+    crest = clamp(y * 2.2, 0.0, 1.0);
+    return vec3(x, y, z + lane * apart * 0.85);
+  }
+  vec3 screen(vec2 uv) { return vec3((uv.x - 0.5) * 6.4, 2.0 + (0.5 - uv.y) * 4.0, 0.0); }
+  // the phone is the same grid turned on its side: columns become rows
+  vec3 phone(vec2 uv) { return vec3((uv.y - 0.5) * 1.95, 2.0 + (0.5 - uv.x) * 4.23, 0.0); }
+
+  void main() {
+    float crest;
+    float tU = stage(uUnroll, aUV.x);
+    float tS = stage(uScreen, 1.0 - aUV.y);
+    float tP = stage(uPhone, aRand);
+    vec3 p = mix(disc(aUV), sheet(aUV, crest), tU);
+    p.y += sin(tU * PI) * (0.7 + aRand * 0.9);
+    p = mix(p, screen(aUV), tS);
+    p.z += sin(tS * PI) * (aRand - 0.3) * 1.6;
+    p = mix(p, phone(aUV), tP);
+    p.x += sin(tP * PI) * (aRand - 0.5) * 2.4;
+    p.z += sin(tP * PI) * 1.2;
+
+    // arrival: the record gathers out of scattered dust
+    float tI = stage(uIntro, aRand);
+    vec3 dust = normalize(vec3(aRand - 0.5, fract(aRand * 7.31) - 0.5, fract(aRand * 3.17) - 0.5) + 0.0001) * (7.0 + aRand * 7.0);
+    p = mix(dust, p, tI);
+
+    vec4 mv = modelViewMatrix * vec4(p, 1.0);
+    gl_Position = projectionMatrix * mv;
+
+    float gap = mix(0.036, 9.0 / uGX, tU);
+    gap = mix(gap, 6.4 / uGX, tS);
+    gap = mix(gap, 4.23 / uGX, tP);
+    gl_PointSize = clamp(gap * 1.08 * uScale / -mv.z, 1.0, 48.0);
+
+    vec3 bone = vec3(0.925, 0.92, 0.894);
+    vec3 lime = vec3(0.831, 0.878, 0.624);
+    vec3 c = bone * (0.62 + aRand * 0.3);
+    c = mix(c, lime, (1.0 - tU) * step(aUV.y, 0.07));
+    c = mix(c, lime, crest * tU * (1.0 - tS));
+    c = mix(c, aColA, tS);
+    c = mix(c, aColB, tP);
+    vColor = c;
+    vSquare = max(tS, tP);
+    float fog = smoothstep(18.0 * uFog, 6.0 * uFog, -mv.z);
+    vAlpha = mix(0.82, 1.0, vSquare) * fog * (1.0 - uDim * 0.82) * mix(0.0, 1.0, tI);
+  }
+`
+const FRAG = /* glsl */ `
+  varying vec3 vColor;
+  varying float vAlpha;
+  varying float vSquare;
+  void main() {
+    vec2 q = gl_PointCoord - 0.5;
+    float round_ = smoothstep(0.5, 0.34, length(q));
+    float square = 1.0 - smoothstep(0.44, 0.5, max(abs(q.x), abs(q.y)));
+    float m = mix(round_, square, vSquare);
+    if (m * vAlpha < 0.01) discard;
+    gl_FragColor = vec4(vColor, vAlpha * m);
+  }
+`
+
+function sample(src, w, h) {
+  return new Promise((resolve) => {
+    const img = new Image()
+    img.onload = () => {
+      const c = document.createElement('canvas')
+      c.width = w; c.height = h
+      const g = c.getContext('2d', { willReadFrequently: true })
+      g.imageSmoothingQuality = 'high'
+      g.drawImage(img, 0, 0, w, h)
+      resolve(g.getImageData(0, 0, w, h).data)
+    }
+    img.onerror = () => resolve(null)
+    img.src = src
+  })
+}
+
+async function startScene() {
+  const canvas = document.getElementById('scene')
+  let renderer
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' })
+  } catch {
+    document.documentElement.classList.add('no-gl')
+    return null
+  }
+  renderer.setClearColor(0x0d0e0b, 1)
+
+  const GX = small() ? 144 : 192
+  const GY = small() ? 90 : 120
+  const N = GX * GY
+  const [desk, phone] = await Promise.all([sample('img/desk-inicio.webp', GX, GY), sample('img/phone-inicio.webp', GY, GX)])
+
+  const uv = new Float32Array(N * 2)
+  const rand = new Float32Array(N)
+  const colA = new Float32Array(N * 3)
+  const colB = new Float32Array(N * 3)
+  for (let i = 0; i < N; i++) {
+    const gx = i % GX
+    const gy = (i / GX) | 0
+    uv[i * 2] = (gx + 0.5) / GX
+    uv[i * 2 + 1] = (gy + 0.5) / GY
+    rand[i] = Math.random()
+    const a = (gy * GX + gx) * 4
+    // phone grid is transposed: its column is our row
+    const b = (gx * GY + gy) * 4
+    for (let k = 0; k < 3; k++) {
+      colA[i * 3 + k] = desk ? Math.pow(desk[a + k] / 255, 1.05) : 0.5
+      colB[i * 3 + k] = phone ? Math.pow(phone[b + k] / 255, 1.05) : 0.5
+    }
+  }
+  const geo = new THREE.BufferGeometry()
+  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3))
+  geo.setAttribute('aUV', new THREE.BufferAttribute(uv, 2))
+  geo.setAttribute('aRand', new THREE.BufferAttribute(rand, 1))
+  geo.setAttribute('aColA', new THREE.BufferAttribute(colA, 3))
+  geo.setAttribute('aColB', new THREE.BufferAttribute(colB, 3))
+
+  const uniforms = {
+    uTime: { value: 0 }, uIntro: { value: reduce ? 1 : 0 }, uUnroll: { value: 0 }, uWave: { value: 0 }, uBlend: { value: 0 },
+    uScreen: { value: 0 }, uPhone: { value: 0 }, uDim: { value: 0 }, uScale: { value: 1 }, uSpin: { value: 0 }, uGX: { value: GX }, uFog: { value: 1 },
+  }
+  const mat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms, transparent: true, depthWrite: false, depthTest: false })
+  const points = new THREE.Points(geo, mat)
+  points.frustumCulled = false
+  const group = new THREE.Group()
+  group.add(points)
+  const scene = new THREE.Scene()
+  scene.add(group)
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 60)
+
+  const resize = () => {
+    const dpr = Math.min(devicePixelRatio || 1, small() ? 1.5 : 1.75)
+    renderer.setPixelRatio(dpr)
+    renderer.setSize(innerWidth, innerHeight, false)
+    camera.aspect = innerWidth / innerHeight
+    camera.updateProjectionMatrix()
+    uniforms.uScale.value = (innerHeight * dpr) / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)))
+  }
+  resize()
+  addEventListener('resize', resize)
+
+  // scroll position -> state, through keyframes measured from the sections
+  let keys = []
+  const measure = () => {
+    keys = []
+    const vh = innerHeight
+    for (const sec of document.querySelectorAll('[data-scene]')) {
+      const top = sec.getBoundingClientRect().top + scrollY
+      const hold = Math.max(0, sec.offsetHeight - vh * 0.95)
+      const at = Math.max(0, top - vh * 0.3)
+      keys.push({ at, s: STATES[sec.dataset.scene] }, { at: at + hold, s: STATES[sec.dataset.scene] })
+    }
+    keys.sort((a, b) => a.at - b.at)
+  }
+  ScrollTrigger.addEventListener('refresh', measure)
+  measure()
+
+  const target = { ...STATES.hero }
+  const cur = { ...STATES.hero }
+  const ease = (t) => t * t * (3 - 2 * t)
+  const resolve = (y) => {
+    if (y <= keys[0].at) return Object.assign(target, keys[0].s)
+    for (let i = 0; i < keys.length - 1; i++) {
+      const a = keys[i], b = keys[i + 1]
+      if (y >= a.at && y <= b.at) {
+        const t = b.at > a.at ? ease((y - a.at) / (b.at - a.at)) : 1
+        for (const f of FIELDS) target[f] = a.s[f] + (b.s[f] - a.s[f]) * t
+        return
+      }
+    }
+    Object.assign(target, keys[keys.length - 1].s)
+  }
+
+  const pointer = { x: 0, y: 0, sx: 0, sy: 0 }
+  if (finePointer) addEventListener('pointermove', (e) => { pointer.x = e.clientX / innerWidth - 0.5; pointer.y = e.clientY / innerHeight - 0.5 })
+
+  const look = new THREE.Vector3()
+  let last = performance.now()
+  let visible = true
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; last = performance.now() })
+  const frame = (now) => {
+    requestAnimationFrame(frame)
+    if (!visible) return
+    const dt = Math.min(0.05, (now - last) / 1000)
+    last = now
+    resolve(lenis ? lenis.animatedScroll : scrollY)
+    const k = reduce ? 1 : 1 - Math.exp(-dt * 3.2)
+    for (const f of FIELDS) cur[f] += (target[f] - cur[f]) * k
+    pointer.sx += (pointer.x - pointer.sx) * (1 - Math.exp(-dt * 2.5))
+    pointer.sy += (pointer.y - pointer.sy) * (1 - Math.exp(-dt * 2.5))
+
+    if (!reduce) { uniforms.uTime.value += dt; uniforms.uSpin.value += dt * 0.14 * (1 - cur.unroll) }
+    uniforms.uUnroll.value = cur.unroll
+    uniforms.uWave.value = cur.wave
+    uniforms.uBlend.value = cur.blend
+    uniforms.uScreen.value = cur.screen
+    uniforms.uPhone.value = Math.min(cur.phone, cur.screen)
+    uniforms.uDim.value = cur.dim
+
+    // portrait screens: no side shift, the object rides in the upper half above the words, and the camera backs off
+    const narrow = small()
+    const aspect = camera.aspect
+    const back = aspect < 1 ? Math.min(2.2, 0.82 / aspect) : 1
+    const lift = narrow ? cur.my : 0
+    uniforms.uFog.value = back
+    group.position.x = narrow ? 0 : cur.ox
+    look.set(cur.lx, cur.ly - lift, cur.lz)
+    // the camera keeps its place; only where it looks drops, so on phones the object sits higher
+    camera.position.set(
+      cur.lx + (cur.cx + pointer.sx * 0.9) * back,
+      cur.ly + (cur.cy - pointer.sy * 0.5) * back,
+      cur.lz + cur.cz * back
+    )
+    camera.lookAt(look)
+    renderer.render(scene, camera)
+  }
+  requestAnimationFrame(frame)
+  return uniforms
+}
+
+/* ---------------------------------------------------------------- words */
+// headings: a stylus crosses the line and leaves the words behind it
+for (const h of document.querySelectorAll('.reveal-title')) {
+  const ink = document.createElement('span')
+  ink.className = 'ink'
+  ink.append(...h.childNodes)
+  const stylus = document.createElement('span')
+  stylus.className = 'stylus'
+  stylus.setAttribute('aria-hidden', 'true')
+  h.append(ink, stylus)
+  if (reduce) continue
+  ink.style.display = 'inline-block'
+  gsap.timeline({ scrollTrigger: { trigger: h, start: 'top 82%', once: true } })
+    .set(stylus, { opacity: 1, x: 0 })
+    .to(stylus, { x: () => ink.offsetWidth, duration: 0.95, ease: 'power2.inOut' }, 0)
+    .fromTo(ink, { clipPath: 'inset(-0.2em 100% -0.2em 0)' }, { clipPath: 'inset(-0.2em 0% -0.2em 0)', duration: 0.95, ease: 'power2.inOut' }, 0)
+    .to(stylus, { opacity: 0, duration: 0.25, ease: 'power1.in' }, 0.9)
+}
+
+// galleries: a pinned shelf on wide screens (each capture turns toward you as it passes the centre),
+// a swipeable row on phones
+const shelves = []
+function coverflow(g) {
+  const vw = innerWidth
+  for (const s of g.querySelectorAll('.shot')) {
+    const r = s.getBoundingClientRect()
+    const d = Math.max(-1.6, Math.min(1.6, (r.left + r.width / 2 - vw / 2) / (vw * 0.55)))
+    const a = Math.abs(d)
+    s.style.transform = `rotateY(${-d * 24}deg) translateZ(${-a * 180}px) scale(${1 - a * 0.06})`
+    s.style.opacity = String(1 - Math.min(0.55, a * 0.4))
+  }
+}
+const mm = gsap.matchMedia()
+mm.add({ wide: '(min-width: 761px)', narrow: '(max-width: 760px)' }, (ctx) => {
+  const { wide } = ctx.conditions
+  const undo = []
+  for (const g of document.querySelectorAll('.gallery')) {
+    const pin = g.querySelector('.gallery-pin')
+    const track = g.querySelector('.gallery-track')
+    if (wide) {
+      const dist = () => Math.max(0, track.scrollWidth - innerWidth)
+      gsap.to(track, {
+        x: () => -dist(), ease: 'none',
+        scrollTrigger: { trigger: pin, pin: true, start: 'top top', end: () => '+=' + dist() * 1.15, scrub: reduce ? true : 0.8, invalidateOnRefresh: true },
+      })
+      shelves.push(g)
+    } else {
+      const onScroll = () => coverflowNarrow(pin)
+      pin.addEventListener('scroll', onScroll, { passive: true })
+      onScroll()
+      undo.push(() => pin.removeEventListener('scroll', onScroll))
+    }
+  }
+  return () => { undo.forEach((f) => f()); shelves.length = 0; for (const s of document.querySelectorAll('.shot')) { s.style.transform = ''; s.style.opacity = '' } }
+})
+function coverflowNarrow(pin) {
+  const vw = innerWidth
+  for (const s of pin.querySelectorAll('.shot')) {
+    const r = s.getBoundingClientRect()
+    const a = Math.min(1, Math.abs(r.left + r.width / 2 - vw / 2) / vw)
+    s.style.transform = `scale(${1 - a * 0.12})`
+    s.style.opacity = String(1 - a * 0.5)
+  }
+}
+gsap.ticker.add(() => { for (const g of shelves) { const r = g.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) coverflow(g) } })
+
+// header: away while reading down, back when scrolling up; its ring is how far through the record you are
+const bar = document.getElementById('bar')
+let lastY = 0
+const onScroll = () => {
+  const y = lenis ? lenis.animatedScroll : scrollY
+  const max = document.documentElement.scrollHeight - innerHeight
+  bar.style.setProperty('--ring', String(116.2 * (1 - Math.min(1, y / Math.max(1, max)))))
+  bar.classList.toggle('away', y > lastY + 4 && y > innerHeight * 0.8)
+  if (y < lastY - 4 || y < innerHeight * 0.8) bar.classList.remove('away')
+  lastY = y
+}
+if (lenis) lenis.on('scroll', onScroll)
+else addEventListener('scroll', onScroll, { passive: true })
+
+// buttons lean toward the cursor
+if (finePointer && !reduce) {
+  for (const el of document.querySelectorAll('.magnetic')) {
+    const x = gsap.quickTo(el, 'x', { duration: 0.45, ease: 'power3.out' })
+    const y = gsap.quickTo(el, 'y', { duration: 0.45, ease: 'power3.out' })
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect()
+      x((e.clientX - r.left - r.width / 2) * 0.22)
+      y((e.clientY - r.top - r.height / 2) * 0.3)
+    })
+    el.addEventListener('pointerleave', () => { gsap.to(el, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.45)' }) })
+  }
+}
+
+/* ---------------------------------------------------------------- downloads: always the newest build */
+const mb = (b) => `${Math.round(b / 1048576)} MB`
+function setDl(kind, href, meta) {
+  for (const a of document.querySelectorAll(`[data-dl="${kind}"]`)) a.href = href
+  for (const m of document.querySelectorAll(`[data-meta="${kind}"]`)) m.textContent = meta
+}
+async function latest() {
+  const versions = {}
+  const win = fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((j) => {
+      const exe = j.assets.find((a) => /\.exe$/i.test(a.name))
+      if (!exe) throw new Error('no exe')
+      versions.win = j.tag_name.replace(/^v/, '')
+      setDl('win', exe.browser_download_url, `Versión ${versions.win}, ${mb(exe.size)}`)
+    })
+    .catch(() => setDl('win', `https://github.com/${REPO}/releases/latest`, 'La última versión, en GitHub'))
+  const apk = fetch(`https://raw.githubusercontent.com/${REPO}/main/mobile.json`, { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then(async (j) => {
+      if (!j.apk) throw new Error('no apk')
+      versions.apk = j.version
+      setDl('apk', j.apk, `Versión ${j.version}, archivo .apk`)
+      const rel = await fetch(`https://api.github.com/repos/${REPO}/releases/tags/mobile-v${j.version}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+      const file = rel?.assets?.find((a) => /\.apk$/i.test(a.name))
+      if (file) setDl('apk', j.apk, `Versión ${j.version}, ${mb(file.size)}`)
+    })
+    .catch(() => setDl('apk', `https://github.com/${REPO}/releases`, 'Todas las versiones, en GitHub'))
+  await Promise.all([win, apk])
+  if (versions.win && versions.apk) {
+    const chip = document.getElementById('chipText')
+    gsap.to(chip, { opacity: 0, duration: 0.2, onComplete: () => {
+      chip.textContent = `Windows ${versions.win} y Android ${versions.apk}, recién salidas`
+      gsap.to(chip, { opacity: 1, duration: 0.35 })
+    } })
+  }
+}
+latest()
+
+/* ---------------------------------------------------------------- arrival */
+const uniforms = await startScene()
+const lines = document.querySelectorAll('.hero-title .line > span')
+if (reduce) {
+  if (uniforms) uniforms.uIntro.value = 1
+} else {
+  const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
+  if (uniforms) tl.to(uniforms.uIntro, { value: 1, duration: 2.6, ease: 'power3.out' }, 0)
+  tl.from(lines, { yPercent: 110, duration: 1.1, stagger: 0.12 }, 0.35)
+    .from('.chip', { y: 14, opacity: 0, duration: 0.8 }, 0.25)
+    .from('.hero-sub', { y: 18, opacity: 0, duration: 0.9 }, 0.6)
+    .from('.hero-actions > *', { y: 18, opacity: 0, duration: 0.8, stagger: 0.08 }, 0.72)
+    .from('.scroll-hint', { opacity: 0, duration: 0.8 }, 1.2)
+}
+ScrollTrigger.refresh()

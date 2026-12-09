@@ -1,13 +1,191 @@
-<!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Onda</title>
-<style>body{font:17px/1.6 system-ui,sans-serif;max-width:680px;margin:48px auto;padding:0 20px;background:#141414;color:#eee}a{color:#e3d6a8}h1{font-size:44px;margin:0 0 4px}</style></head>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Onda: toda tu música, sin anuncios. Para Windows y Android</title>
+  <meta name="description" content="Onda es un reproductor de música gratis y sin anuncios para Windows y Android: YouTube Music, SoundCloud, radio, pódcasts y tus archivos en la misma cola.">
+  <meta name="theme-color" content="#0d0e0b">
+  <link rel="icon" href="img/mark-bone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icon-180.png">
+  <meta property="og:title" content="Onda: toda tu música, sin anuncios">
+  <meta property="og:description" content="YouTube Music, SoundCloud, radio, pódcasts y tus archivos en una sola app. Para Windows y Android.">
+  <meta property="og:image" content="img/og.jpg">
+  <link rel="preload" href="fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
 <body>
-<h1>Onda</h1>
-<p>Reproductor de música para ordenador (Windows) y Android: YouTube Music, SoundCloud, tus archivos, radio y pódcasts en un solo sitio.</p>
-<p>Music player for your computer and Android phone.</p>
-<ul>
-<li><a href="https://github.com/acrazymaninformatic-art/onda-releases/releases">Descargas / Downloads</a></li>
-<li><a href="privacy.html">Política de privacidad / Privacy policy</a></li>
-</ul>
-</body></html>
+  <a class="skip" href="#que-es">Saltar al contenido</a>
+
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="bar" id="bar">
+    <a class="brand" href="#top" aria-label="Onda, ir arriba">
+      <svg class="brand-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" /></svg>
+      <img src="img/mark-bone.svg" alt="" width="26" height="26">
+      <span>Onda</span>
+    </a>
+    <nav class="bar-links" aria-label="Secciones">
+      <a href="#que-es">Qué es</a>
+      <a href="#escritorio">Windows</a>
+      <a href="#movil">Android</a>
+    </nav>
+    <a class="bar-cta magnetic" href="#descargar">Descargar</a>
+  </header>
+
+  <main id="top">
+    <!-- Acto 1: el disco -->
+    <section class="hero" data-scene="hero">
+      <div class="hero-copy">
+        <p class="chip" id="liveChip"><span class="chip-dot" aria-hidden="true"></span><span id="chipText">Gratis, sin anuncios y sin cuenta de pago</span></p>
+        <h1 class="hero-title" aria-label="Toda tu música, en una sola onda.">
+          <span class="line"><span>Toda tu música,</span></span>
+          <span class="line"><span>en una sola onda.</span></span>
+        </h1>
+        <p class="hero-sub">Un reproductor para Windows y Android que junta YouTube Music, SoundCloud, la radio, tus pódcasts y tus propios archivos en la misma cola.</p>
+        <div class="hero-actions">
+          <a class="btn btn-main magnetic" data-dl="win" href="https://github.com/acrazymaninformatic-art/onda-releases/releases/latest">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
+            <span>Descargar para Windows</span>
+          </a>
+          <a class="btn btn-ghost magnetic" data-dl="apk" href="https://github.com/acrazymaninformatic-art/onda-releases/releases">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9.5h10v7.2a1.3 1.3 0 0 1-1.3 1.3H8.3A1.3 1.3 0 0 1 7 16.7zM7.4 8.5a4.6 4.6 0 0 1 9.2 0zM9.6 6.6h.01M14.4 6.6h.01M8.4 4.2l1 1.6M15.6 4.2l-1 1.6M5 10v4.5M19 10v4.5M10 18v2.4M14 18v2.4"/></svg>
+            <span>Descargar para Android</span>
+          </a>
+        </div>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"><span class="needle"></span><span>Desliza para escuchar</span></div>
+    </section>
+
+    <!-- Acto 2: qué es -->
+    <section class="act act-left" id="que-es" data-scene="what">
+      <div class="act-copy">
+        <h2 class="reveal-title">Un reproductor, nada más.</h2>
+        <p>Onda no te enseña anuncios, no te pide suscripción y no te cambia de app para cada cosa. Abres, buscas y suena.</p>
+      </div>
+    </section>
+
+    <section class="act act-right sources" data-scene="sources">
+      <div class="act-copy">
+        <h2 class="reveal-title">Una cola, cinco fuentes.</h2>
+        <p>Pon una canción de YouTube Music, sigue con un remix de SoundCloud, mete la radio de tu ciudad y termina con un archivo de tu disco. Todo en la misma lista.</p>
+        <ul class="source-list" aria-label="Fuentes de música">
+          <li>YouTube Music</li><li>SoundCloud</li><li>Radio en directo</li><li>Pódcasts</li><li>Tus archivos</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="act act-left" data-scene="dj">
+      <div class="act-copy">
+        <h2 class="reveal-title">Mezcla como un DJ.</h2>
+        <p>Cuando una canción termina, la siguiente entra a su ritmo. Onda mide el tempo y la tonalidad de las dos y decide cuánto dura la mezcla, para que nunca choquen dos golpes.</p>
+      </div>
+    </section>
+
+    <section class="act features" data-scene="features">
+      <div class="features-inner">
+        <h2 class="reveal-title">Lo que trae.</h2>
+        <ol class="tracklist">
+          <li><span class="tl-n">A1</span><b>Letras que siguen la canción</b><span>Línea a línea, y traducidas si quieres.</span></li>
+          <li><span class="tl-n">A2</span><b>Ecualizador y AutoEQ</b><span>Elige tus auriculares y Onda los ajusta.</span></li>
+          <li><span class="tl-n">A3</span><b>Mix del día</b><span>Una lista nueva cada mañana con lo que te gusta.</span></li>
+          <li><span class="tl-n">A4</span><b>Escuchar juntos</b><span>Una sala con amigos: todos oyen lo mismo a la vez.</span></li>
+          <li><span class="tl-n">B1</span><b>Sin conexión</b><span>Descarga canciones para el metro o el avión.</span></li>
+          <li><span class="tl-n">B2</span><b>Tus estadísticas</b><span>Minutos, artistas y rachas de cada semana y cada año.</span></li>
+          <li><span class="tl-n">B3</span><b>Tu año en Onda</b><span>Un resumen para compartir con lo que más has escuchado.</span></li>
+          <li><span class="tl-n">B4</span><b>Tu biblioteca en Google Drive</b><span>Gustos y playlists te siguen del PC al móvil.</span></li>
+        </ol>
+        <p class="tracklist-note">Cara A y cara B, como un disco: las dos apps tienen todo.</p>
+      </div>
+    </section>
+
+    <!-- Acto 3: escritorio -->
+    <section class="act act-left platform" id="escritorio" data-scene="desktop">
+      <div class="act-copy">
+        <p class="platform-tag">Windows 10 y 11</p>
+        <h2 class="reveal-title">Onda en tu PC.</h2>
+        <p>La app completa en una ventana: biblioteca, estadísticas, radio, letras y el DJ. Se actualiza sola cuando hay versión nueva.</p>
+      </div>
+    </section>
+
+    <section class="gallery gallery-desk" data-scene="desktopGallery" aria-label="Capturas de Onda para Windows">
+      <div class="gallery-pin">
+        <div class="gallery-track">
+          <figure class="shot shot-desk"><div class="frame"><img src="img/desk-inicio.webp" alt="Pantalla de inicio de Onda en Windows con el disco, el mix del día y el DJ de Onda" width="1920" height="1200" loading="lazy"></div><figcaption><b>Tu onda</b> Lo que suena, tu mix del día y el DJ en la portada.</figcaption></figure>
+          <figure class="shot shot-desk"><div class="frame"><img src="img/desk-megusta.webp" alt="Lista Me gusta en Onda para Windows" width="1920" height="1200" loading="lazy"></div><figcaption><b>Me gusta</b> Tu colección, con el artista y el álbum a un clic.</figcaption></figure>
+          <figure class="shot shot-desk"><div class="frame"><img src="img/desk-radio.webp" alt="Radio en directo en Onda para Windows con emisoras por género" width="1920" height="1200" loading="lazy"></div><figcaption><b>Radio en directo</b> Miles de emisoras, por género o cerca de ti.</figcaption></figure>
+          <figure class="shot shot-desk"><div class="frame"><img src="img/desk-stats.webp" alt="Estadísticas de escucha en Onda para Windows" width="1920" height="1200" loading="lazy"></div><figcaption><b>Tus estadísticas</b> Minutos, artistas y rachas, semana a semana.</figcaption></figure>
+          <figure class="shot shot-desk"><div class="frame"><img src="img/desk-buscar.webp" alt="Resultados de búsqueda en Onda para Windows" width="1920" height="1200" loading="lazy"></div><figcaption><b>Buscar</b> Canciones, vídeos y SoundCloud de una vez.</figcaption></figure>
+        </div>
+      </div>
+      <div class="dl-row">
+        <a class="dl magnetic" data-dl="win" href="https://github.com/acrazymaninformatic-art/onda-releases/releases/latest">
+          <span class="dl-title">Descargar para Windows</span>
+          <span class="dl-meta" data-meta="win"><span class="skel"></span></span>
+        </a>
+        <p class="dl-help">Si Windows avisa de que la app no es conocida, pulsa <b>Más información</b> y luego <b>Ejecutar de todas formas</b>.</p>
+      </div>
+    </section>
+
+    <!-- Acto 4: móvil -->
+    <section class="act act-right platform" id="movil" data-scene="mobile">
+      <div class="act-copy">
+        <p class="platform-tag">Android 8 o superior</p>
+        <h2 class="reveal-title">Y en el bolsillo.</h2>
+        <p>La misma Onda en el móvil: sigue sonando con la pantalla apagada y tus gustos y playlists se sincronizan con el PC.</p>
+      </div>
+    </section>
+
+    <section class="gallery gallery-phone" data-scene="mobileGallery" aria-label="Capturas de Onda para Android">
+      <div class="gallery-pin">
+        <div class="gallery-track">
+          <figure class="shot shot-phone"><div class="frame"><img src="img/phone-inicio.webp" alt="Inicio de Onda en Android" width="720" height="1561" loading="lazy"></div><figcaption><b>Tu onda</b> Sigue donde lo dejaste.</figcaption></figure>
+          <figure class="shot shot-phone"><div class="frame"><img src="img/phone-biblioteca.webp" alt="Biblioteca de Onda en Android con Me gusta, playlists y Escuchar juntos" width="720" height="1561" loading="lazy"></div><figcaption><b>Biblioteca</b> Me gusta, playlists y tu año, a un toque.</figcaption></figure>
+          <figure class="shot shot-phone"><div class="frame"><img src="img/phone-radio.webp" alt="Radio en directo en Onda para Android" width="720" height="1561" loading="lazy"></div><figcaption><b>Radio</b> La emisora de tu ciudad o la de Tokio.</figcaption></figure>
+          <figure class="shot shot-phone"><div class="frame"><img src="img/phone-stats.webp" alt="Estadísticas en Onda para Android" width="720" height="1561" loading="lazy"></div><figcaption><b>Estadísticas</b> Cuánto escuchas, y qué.</figcaption></figure>
+          <figure class="shot shot-phone"><div class="frame"><img src="img/phone-buscar.webp" alt="Búsqueda en Onda para Android" width="720" height="1561" loading="lazy"></div><figcaption><b>Buscar</b> Todo en una sola búsqueda.</figcaption></figure>
+        </div>
+      </div>
+      <div class="dl-row">
+        <a class="dl magnetic" data-dl="apk" href="https://github.com/acrazymaninformatic-art/onda-releases/releases">
+          <span class="dl-title">Descargar para Android</span>
+          <span class="dl-meta" data-meta="apk"><span class="skel"></span></span>
+        </a>
+        <ol class="steps">
+          <li>Abre esta página en el móvil y descarga el archivo.</li>
+          <li>Ábrelo y permite instalar apps desde tu navegador.</li>
+          <li>Listo. Las siguientes versiones llegan solas.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Acto 5: cierre -->
+    <section class="end" id="descargar" data-scene="end">
+      <h2 class="reveal-title">Dale al play.</h2>
+      <p>Gratis, para siempre. Elige dónde la quieres.</p>
+      <div class="end-actions">
+        <a class="dl magnetic" data-dl="win" href="https://github.com/acrazymaninformatic-art/onda-releases/releases/latest">
+          <span class="dl-title">Windows</span>
+          <span class="dl-meta" data-meta="win"><span class="skel"></span></span>
+        </a>
+        <a class="dl magnetic" data-dl="apk" href="https://github.com/acrazymaninformatic-art/onda-releases/releases">
+          <span class="dl-title">Android</span>
+          <span class="dl-meta" data-meta="apk"><span class="skel"></span></span>
+        </a>
+      </div>
+      <footer class="foot">
+        <span>Onda no está afiliada a YouTube, Google ni SoundCloud.</span>
+        <a href="privacy.html">Privacidad</a>
+        <a href="https://github.com/acrazymaninformatic-art/onda-releases/releases">Todas las versiones</a>
+      </footer>
+    </section>
+  </main>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
