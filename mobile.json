@@ -1,11 +1,11 @@
 {
-  "version": "1.0.12",
+  "version": "1.0.13",
   "build": 9,
   "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.12/onda-1.0.12.apk",
   "web": {
-    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.12/onda-web-1.0.12.zip",
-    "version": "1.0.12",
+    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.13/onda-web-1.0.13.zip",
+    "version": "1.0.13",
     "minBuild": 9
   },
-  "notes": "Las emisoras de radio vuelven a sonar: ahora se escuchan directamente desde la emisora.\nNueva pestaña Biblioteca en la barra de abajo: Me gusta, tus playlists, Nueva playlist, Escuchar juntos y tu año en Onda, todo en un sitio.\nLa barra de abajo ya no se desliza: todo está siempre a la vista.\nLa emisora muestra el género y el país en español."
+  "notes": "La búsqueda se ve entera en la pantalla: el mejor resultado ya no se sale por la derecha y las pestañas avisan de que hay más deslizando.\nAl buscar, el teclado se cierra solo para que veas los resultados.\nEl reproductor desplegado se recoge al tocar fuera o al cambiar de pestaña."
 }
