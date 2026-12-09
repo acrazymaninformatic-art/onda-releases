@@ -1,11 +1,11 @@
 {
-  "version": "1.0.7",
-  "build": 5,
-  "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.6/onda-1.0.6.apk",
+  "version": "1.0.8",
+  "build": 6,
+  "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.8/onda-1.0.8.apk",
   "web": {
-    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.7/onda-web-1.0.7.zip",
-    "version": "1.0.7",
-    "minBuild": 5
+    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.8/onda-web-1.0.8.zip",
+    "version": "1.0.8",
+    "minBuild": 6
   },
-  "notes": "Todo en espa�ol, filas de canciones m�s claras y menos tirones al abrir Ajustes, Inicio y el reproductor."
+  "notes": "Las letras siempre siguen la canción (también palabra a palabra) y se pueden traducir. Nuevo: mix del día con aviso a las 9:00, descargas de podcasts y SoundCloud para escuchar sin conexión, transiciones DJ que miden tempo y tono, perfiles de auriculares AutoEQ en el ecualizador, tarjetas para compartir y gestos de deslizar."
 }
