@@ -1,1 +1,11 @@
-{"version":"1.0.10","build":7,"apk":"https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.9/onda-1.0.9.apk","web":{"url":"https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.10/onda-web-1.0.10.zip","version":"1.0.10","minBuild":7},"notes":"Las canciones guardadas como Desconocido recuperan su artista y su letra sincronizada."}
+{
+  "version": "1.0.11",
+  "build": 8,
+  "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.11/onda-1.0.11.apk",
+  "web": {
+    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.11/onda-web-1.0.11.zip",
+    "version": "1.0.11",
+    "minBuild": 8
+  },
+  "notes": "- Música continua: sin cortes en segundo plano ni al mover el móvil; si una canción se atasca, Onda la recupera sola\n- El reproductor oculto ya no se frena en segundo plano\n- Inicio de sesión con Google obligatorio, con botón para reintentar\n- Wrapped renovado con olas, huella sonora y test\n- Portadas animadas de la comunidad\n- Letras sincronizadas y artista real en canciones de YouTube sin artista\n- Buscador de Ajustes en español; muchos textos traducidos\n- YouTube Music en el idioma de la app; radio con países y géneros en español\n- Autores de SoundCloud abren una búsqueda; botón Buscarlo si un artista no existe\n- Muchos arreglos de diseño y rendimiento\n- Barra inferior con las pestañas fijas y las playlists deslizables"
+}
