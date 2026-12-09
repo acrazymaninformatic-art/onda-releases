@@ -1,11 +1,11 @@
 {
-  "version": "1.0.13",
-  "build": 9,
-  "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.12/onda-1.0.12.apk",
+  "version": "1.0.14",
+  "build": 10,
+  "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.14/onda-1.0.14.apk",
   "web": {
-    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.13/onda-web-1.0.13.zip",
-    "version": "1.0.13",
-    "minBuild": 9
+    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.14/onda-web-1.0.14.zip",
+    "version": "1.0.14",
+    "minBuild": 10
   },
-  "notes": "La búsqueda se ve entera en la pantalla: el mejor resultado ya no se sale por la derecha y las pestañas avisan de que hay más deslizando.\nAl buscar, el teclado se cierra solo para que veas los resultados.\nEl reproductor desplegado se recoge al tocar fuera o al cambiar de pestaña."
+  "notes": "Avisos nuevos: Onda te dice cuándo hay una versión nueva, aunque esté cerrada.\nTu semana en Onda cada domingo por la tarde y tu año el 1 de diciembre.\nAvisos de episodios nuevos de pódcasts y de descargas terminadas, cada uno con su interruptor en Ajustes → Notificaciones.\nLa pantalla de actualización desenfoca y bloquea la app mientras se instala, enseña las novedades y permite reintentar si falla la descarga."
 }
