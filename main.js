@@ -9,6 +9,8 @@ import * as THREE from 'three'
 
 const { gsap, ScrollTrigger, Lenis } = window
 gsap.registerPlugin(ScrollTrigger)
+// the address bar coming and going on phones is not a resize worth re-measuring the page for
+ScrollTrigger.config({ ignoreMobileResize: true })
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
 const small = () => innerWidth <= 760
@@ -39,21 +41,21 @@ for (const a of document.querySelectorAll('a[href^="#"]')) {
 /* ---------------------------------------------------------------- the scene */
 const STATES = {
   //            shape                                                   camera (relative)           look            shift
-  hero:           { unroll: 0, wave: 0, blend: 0, screen: 0, phone: 0, dim: 0,    cx: 0,    cy: 3.6, cz: 6.2, lx: 0,    ly: -0.2, lz: 0, ox: 2.3, my: 2.6, five: 0, bars: 0, spin: 1 },
-  what:           { unroll: 0, wave: 0, blend: 0, screen: 0, phone: 0, dim: 0,    cx: -1.4, cy: 1.1, cz: 4.0, lx: 0,    ly: 0,    lz: 0, ox: 2.7, my: 1.6, five: 0, bars: 0, spin: 0.45 },
-  sources:        { unroll: 1, wave: 0.8, blend: 0, screen: 0, phone: 0, dim: 0,  cx: -1.2, cy: 3.4, cz: 7.6, lx: 0.6,  ly: 0,    lz: 0, ox: -2.3, my: 1.5, five: 1, bars: 0, spin: 0 },
-  dj:             { unroll: 1, wave: 1, blend: 0.5, screen: 0, phone: 0, dim: 0,  cx: 3.6,  cy: 1.5, cz: 6.0, lx: -0.4, ly: 0.1,  lz: 0, ox: 2.7, my: 1.5, five: 0, bars: 0, spin: 0 },
-  features:       { unroll: 1, wave: 0, blend: 1, screen: 0, phone: 0, dim: 0.45, cx: 0,  cy: -1.6, cz: 9.5, lx: 0,    ly: 3.4,    lz: 0, ox: 0, my: 0, five: 0, bars: 1, spin: 0 },
-  desktop:        { unroll: 1, wave: 0, blend: 1, screen: 1, phone: 0, dim: 0,    cx: 0,    cy: 0.2, cz: 10.4, lx: 0,    ly: 2,    lz: 0, ox: 2.7, my: 0.5, five: 0, bars: 0, spin: 0 },
-  desktopGallery: { unroll: 1, wave: 0, blend: 1, screen: 1, phone: 0, dim: 0.96,  cx: 0,    cy: 0,   cz: 12,  lx: 0,    ly: 2,    lz: 0, ox: 0, my: 0, five: 0, bars: 0, spin: 0 },
-  mobile:         { unroll: 1, wave: 0, blend: 1, screen: 1, phone: 1, dim: 0,    cx: 0.6,  cy: 0.1, cz: 6.6, lx: 0,    ly: 2,    lz: 0, ox: -1.9, my: 0.2, five: 0, bars: 0, spin: 0 },
-  mobileGallery:  { unroll: 1, wave: 0, blend: 1, screen: 1, phone: 1, dim: 0.96,  cx: 0,    cy: 0,   cz: 9,   lx: 0,    ly: 2,    lz: 0, ox: 0, my: 0, five: 0, bars: 0, spin: 0 },
-  end:            { unroll: 0, wave: 0, blend: 0, screen: 0, phone: 0, dim: 0.55, cx: 0,    cy: 6.6, cz: 2.4, lx: 0,    ly: 0,    lz: 0, ox: 0, my: 0.4, five: 0, bars: 0, spin: 2.6 },
+  hero:           { unroll: 0, wave: 0, blend: 0, screen: 0, phone: 0, dim: 0,    cx: 0,    cy: 3.6, cz: 6.2, lx: 0,    ly: -0.2, lz: 0, ox: 2.3, my: 2.6, five: 0, bars: 0, spin: 1, play: 0, decks: 0 },
+  what:           { unroll: 0, wave: 0, blend: 0, screen: 0, phone: 0, dim: 0,    cx: -1.6, cy: 0.9, cz: 7.4, lx: 0,    ly: 0.2,    lz: 0, ox: 2.7, my: 1.6, five: 0, bars: 0, spin: 0.45, play: 1, decks: 0 },
+  sources:        { unroll: 1, wave: 0.8, blend: 0, screen: 0, phone: 0, dim: 0,  cx: -1.2, cy: 3.4, cz: 7.6, lx: 0.6,  ly: 0,    lz: 0, ox: -2.3, my: 1.5, five: 1, bars: 0, spin: 0, play: 0, decks: 0 },
+  dj:             { unroll: 1, wave: 1, blend: 0.5, screen: 0, phone: 0, dim: 0,  cx: 1.4,  cy: 2.6, cz: 8.4, lx: 0, ly: 0.2,  lz: 0, ox: 1.8, my: 1.5, five: 0, bars: 0, spin: 0, play: 0, decks: 1 },
+  features:       { unroll: 1, wave: 0, blend: 1, screen: 0, phone: 0, dim: 0.62, cx: 0,  cy: 3.2, cz: 7.6, lx: 0,    ly: 1.5,    lz: 0, ox: 0, my: 0, five: 0, bars: 1, spin: 0, play: 0, decks: 0 },
+  desktop:        { unroll: 1, wave: 0, blend: 1, screen: 1, phone: 0, dim: 0,    cx: 0,    cy: 0.2, cz: 10.4, lx: 0,    ly: 2,    lz: 0, ox: 2.7, my: 0.5, five: 0, bars: 0, spin: 0, play: 0, decks: 0 },
+  desktopGallery: { unroll: 1, wave: 0, blend: 1, screen: 1, phone: 0, dim: 0.96,  cx: 0,    cy: 0,   cz: 12,  lx: 0,    ly: 2,    lz: 0, ox: 0, my: 0, five: 0, bars: 0, spin: 0, play: 0, decks: 0 },
+  mobile:         { unroll: 1, wave: 0, blend: 1, screen: 1, phone: 1, dim: 0,    cx: 0.6,  cy: 0.1, cz: 6.6, lx: 0,    ly: 2,    lz: 0, ox: -1.9, my: 0.2, five: 0, bars: 0, spin: 0, play: 0, decks: 0 },
+  mobileGallery:  { unroll: 1, wave: 0, blend: 1, screen: 1, phone: 1, dim: 0.96,  cx: 0,    cy: 0,   cz: 9,   lx: 0,    ly: 2,    lz: 0, ox: 0, my: 0, five: 0, bars: 0, spin: 0, play: 0, decks: 0 },
+  end:            { unroll: 0, wave: 0, blend: 0, screen: 0, phone: 0, dim: 0.55, cx: 0,    cy: 6.6, cz: 2.4, lx: 0,    ly: 0,    lz: 0, ox: 0, my: 0.4, five: 0, bars: 0, spin: 2.6, play: 0, decks: 0 },
 }
 const FIELDS = Object.keys(STATES.hero)
 
 const VERT = /* glsl */ `
-  uniform float uTime, uIntro, uUnroll, uWave, uBlend, uScreen, uPhone, uDim, uScale, uSpin, uGX, uFog, uFive, uBars;
+  uniform float uTime, uIntro, uUnroll, uWave, uBlend, uScreen, uPhone, uDim, uScale, uSpin, uGX, uFog, uFive, uBars, uPlay, uDecks;
   attribute vec2 aUV;
   attribute float aRand;
   attribute vec3 aColA;
@@ -96,12 +98,47 @@ const VERT = /* glsl */ `
     crest = clamp(y * 2.2, 0.0, 1.0);
     return vec3(x, y, z);
   }
+  // "Un reproductor, nada más": the record folds into a play button, nested triangles like grooves, beating
+  vec3 play(vec2 uv) {
+    float e = uv.x * 3.0;
+    float i = floor(e), f = fract(e);
+    vec2 A = vec2(1.75, 0.0), B = vec2(-1.05, 1.62), C = vec2(-1.05, -1.62);
+    vec2 P = i < 1.0 ? mix(A, B, f) : (i < 2.0 ? mix(B, C, f) : mix(C, A, f));
+    float beat = pow(abs(sin(uTime * 2.2)), 8.0);
+    float s = mix(0.16, 1.0, uv.y) * (1.0 + beat * 0.05 * uv.y);
+    float tilt = sin(uTime * 0.4) * 0.35;
+    vec3 q = vec3(P * s, (fract(aRand * 7.31) - 0.5) * 0.36 * (1.2 - uv.y));
+    return vec3(q.x * cos(tilt) + q.z * sin(tilt), q.y + 0.15, -q.x * sin(tilt) + q.z * cos(tilt));
+  }
+  // "Mezcla como un DJ": two decks spinning against each other, a bridge of sound jumping between them
+  vec3 decks(vec2 uv, out float label) {
+    float lane = uv.y < 0.5 ? -1.0 : 1.0;
+    float v = fract(uv.y * 2.0);
+    label = step(v, 0.14);
+    float a = (uv.x + (fract(aRand * 13.7) - 0.5) / uGX) * 6.2831853 + uTime * (lane < 0.0 ? 1.3 : -0.95);
+    float r = mix(0.2, 1.3, v) + sin(v * 140.0) * 0.006;
+    vec3 d = vec3(cos(a) * r, 0.0, sin(a) * r);
+    // tipped toward the camera a little, as if on a booth
+    d = vec3(d.x, -d.z * 0.8, d.z * 0.6);
+    d.x += lane * 1.55;
+    // the outermost groove of each deck flies across in an arc: the mix
+    float bridge = step(0.93, v) * step(0.6, fract(aRand * 3.7));
+    float k = fract(uTime * 0.45 + aRand);
+    vec3 arc = vec3(mix(lane * 1.55, -lane * 1.55, k), sin(k * 3.14159) * (1.1 + aRand * 0.4), (fract(aRand * 5.1) - 0.5) * 0.3);
+    return mix(d, arc, bridge);
+  }
+  // "Lo que trae": a spectrum waterfall; the front row is the music now, older moments roll back into the dark
   vec3 bars(vec2 uv, out float top) {
-    float n = 28.0;
+    float n = 30.0, m = 14.0;
     float col = floor(uv.x * n);
-    float h = 0.35 + 2.6 * pow(abs(sin(uTime * (1.1 + fract(col * 0.37) * 1.6) + col * 0.9)), 1.6) * (0.55 + 0.45 * sin(col * 0.45 + 1.0));
-    top = uv.y;
-    return vec3((col - n * 0.5 + 0.5) * 0.31 + (fract(uv.x * n) - 0.5) * 0.2, (1.0 - uv.y) * h, (fract(aRand * 5.31) - 0.5) * 0.24);
+    float row = floor(uv.y * m);
+    float t = uTime * 1.6 - row * 0.32;
+    float c = col / n;
+    float h = 0.12 + 1.9 * pow(abs(sin(t * (0.9 + fract(col * 0.37) * 1.3) + col * 0.7)), 2.0) * (0.35 + 0.65 * exp(-pow((c - 0.3 - 0.15 * sin(t * 0.3)) * 3.2, 2.0)));
+    h *= 1.0 - row / m * 0.45;
+    float f = fract(aRand * 7.77);
+    top = 1.0 - f;
+    return vec3((col - n * 0.5 + 0.5) * 0.27 + (fract(uv.x * n) - 0.5) * 0.12, f * h - 0.9, 1.6 - row * 0.42 + (fract(uv.y * m) - 0.5) * 0.1);
   }
   vec3 screen(vec2 uv) { return vec3((uv.x - 0.5) * 6.4, 2.0 + (0.5 - uv.y) * 4.0, 0.0); }
   // the phone is the same grid turned on its side: columns become rows
@@ -114,6 +151,13 @@ const VERT = /* glsl */ `
     float tP = stage(uPhone, aRand);
     vec3 p = mix(disc(aUV), sheet(aUV, crest), tU);
     p.y += sin(tU * PI) * (0.7 + aRand * 0.9);
+    float tPl = stage(uPlay, aRand);
+    p = mix(p, play(aUV), tPl);
+    p += sin(tPl * PI) * vec3(0.0, aRand - 0.4, fract(aRand * 3.3) - 0.5) * 1.2;
+    float label;
+    float tD = stage(uDecks, fract(aRand * 1.9));
+    p = mix(p, decks(aUV, label), tD);
+    p.y += sin(tD * PI) * (aRand - 0.2) * 1.4;
     float barTop;
     float tB = stage(uBars, aRand);
     p = mix(p, bars(aUV, barTop), tB);
@@ -133,9 +177,14 @@ const VERT = /* glsl */ `
 
     float gap = mix(0.036, 9.0 / uGX, tU);
     gap = mix(gap, 0.034, tB);
+    gap = mix(gap, 0.03, max(tPl, tD));
     gap = mix(gap, 6.4 / uGX, tS);
     gap = mix(gap, 4.23 / uGX, tP);
-    gl_PointSize = clamp(gap * 1.08 * uScale / -mv.z, 1.0, 48.0);
+    // never smaller than two pixels: a 1-pixel point snaps from pixel to pixel as it moves and the field
+    // shimmers while you scroll; a smaller one is drawn at two pixels and fainter instead (same light)
+    float px = gap * 1.08 * uScale / -mv.z;
+    gl_PointSize = clamp(px, 2.0, 48.0);
+    float sub = clamp(px / 2.0, 0.0, 1.0);
 
     vec3 bone = vec3(0.925, 0.92, 0.894);
     vec3 lime = vec3(0.831, 0.878, 0.624);
@@ -143,12 +192,14 @@ const VERT = /* glsl */ `
     c = mix(c, lime, (1.0 - tU) * step(aUV.y, 0.07));
     c = mix(c, lime, crest * tU * (1.0 - tS) * (1.0 - tB));
     c = mix(c, mix(bone * 0.7, lime, 1.0 - barTop), tB);
+    c = mix(c, lime * (0.85 + aRand * 0.2), tPl * smoothstep(0.75, 1.0, aUV.y));
+    c = mix(c, lime, tD * label);
     c = mix(c, aColA, tS);
     c = mix(c, aColB, tP);
     vColor = c;
     vSquare = max(tS, tP);
     float fog = smoothstep(18.0 * uFog, 6.0 * uFog, -mv.z);
-    vAlpha = mix(0.82, 1.0, vSquare) * fog * (1.0 - uDim * 0.82) * mix(0.0, 1.0, tI);
+    vAlpha = mix(0.82, 1.0, vSquare) * fog * (1.0 - uDim * 0.82) * mix(0.0, 1.0, tI) * sub * sub;
   }
 `
 const FRAG = /* glsl */ `
@@ -224,7 +275,7 @@ async function startScene() {
 
   const uniforms = {
     uTime: { value: 0 }, uIntro: { value: reduce ? 1 : 0 }, uUnroll: { value: 0 }, uWave: { value: 0 }, uBlend: { value: 0 },
-    uScreen: { value: 0 }, uPhone: { value: 0 }, uDim: { value: 0 }, uScale: { value: 1 }, uSpin: { value: 0 }, uGX: { value: GX }, uFog: { value: 1 }, uFive: { value: 0 }, uBars: { value: 0 },
+    uScreen: { value: 0 }, uPhone: { value: 0 }, uDim: { value: 0 }, uScale: { value: 1 }, uSpin: { value: 0 }, uGX: { value: GX }, uFog: { value: 1 }, uFive: { value: 0 }, uBars: { value: 0 }, uPlay: { value: 0 }, uDecks: { value: 0 },
   }
   const mat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms, transparent: true, depthWrite: false, depthTest: false })
   const points = new THREE.Points(geo, mat)
@@ -235,13 +286,20 @@ async function startScene() {
   scene.add(group)
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 60)
 
+  // Phones resize the page every time the address bar slides in or out (each change of scroll direction):
+  // rebuilding the scene then made it flash. Only a new width (turning the phone) or a real change of
+  // height counts; the canvas is sized for the tallest the screen gets (100lvh).
+  let sized = { w: 0, h: 0 }
   const resize = () => {
+    const touch = matchMedia('(pointer: coarse)').matches
+    if (touch && innerWidth === sized.w && Math.abs(innerHeight - sized.h) < 180) return
+    sized = { w: innerWidth, h: Math.max(innerHeight, touch && innerWidth === sized.w ? sized.h : 0) }
     const dpr = Math.min(devicePixelRatio || 1, small() ? 1.5 : 1.75)
     renderer.setPixelRatio(dpr)
-    renderer.setSize(innerWidth, innerHeight, false)
-    camera.aspect = innerWidth / innerHeight
+    renderer.setSize(sized.w, sized.h, false)
+    camera.aspect = sized.w / sized.h
     camera.updateProjectionMatrix()
-    uniforms.uScale.value = (innerHeight * dpr) / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)))
+    uniforms.uScale.value = (sized.h * dpr) / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)))
   }
   resize()
   addEventListener('resize', resize)
@@ -303,6 +361,8 @@ async function startScene() {
     }
     uniforms.uFive.value = cur.five
     uniforms.uBars.value = cur.bars
+    uniforms.uPlay.value = cur.play
+    uniforms.uDecks.value = cur.decks
     uniforms.uUnroll.value = cur.unroll
     uniforms.uWave.value = cur.wave
     uniforms.uBlend.value = cur.blend
@@ -462,7 +522,7 @@ let anchor = 0
 const onScroll = () => {
   const y = lenis ? lenis.animatedScroll : scrollY
   const max = document.documentElement.scrollHeight - innerHeight
-  bar.style.setProperty('--ring', String(116.2 * (1 - Math.min(1, y / Math.max(1, max)))))
+  bar.style.setProperty('--p', String(Math.min(1, y / Math.max(1, max))))
   bar.classList.toggle('scrolled', y > 40)
   const d = y - lastY
   lastY = y
@@ -494,37 +554,40 @@ function setDl(kind, href, meta) {
   for (const a of document.querySelectorAll(`[data-dl="${kind}"]`)) a.href = href
   for (const m of document.querySelectorAll(`[data-meta="${kind}"]`)) m.textContent = meta
 }
+/**
+ * The versions to offer, always the newest: versions.json in onda-releases is rewritten by a workflow
+ * every time a release is published (whoever publishes it). Read straight from the repository (no API
+ * limits) with a cache-buster, and again whenever the page comes back to the front.
+ */
+const RAW = `https://raw.githubusercontent.com/${REPO}/main`
 async function latest() {
-  const versions = {}
-  const win = fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } })
-    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-    .then((j) => {
-      const exe = j.assets.find((a) => /\.exe$/i.test(a.name))
-      if (!exe) throw new Error('no exe')
-      versions.win = j.tag_name.replace(/^v/, '')
-      setDl('win', exe.browser_download_url, `Versión ${versions.win}, ${mb(exe.size)}`)
-    })
-    .catch(() => setDl('win', `https://github.com/${REPO}/releases/latest`, 'La última versión, en GitHub'))
-  const apk = fetch(`https://raw.githubusercontent.com/${REPO}/main/mobile.json`, { cache: 'no-store' })
-    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-    .then(async (j) => {
-      if (!j.apk) throw new Error('no apk')
-      versions.apk = j.version
-      setDl('apk', j.apk, `Versión ${j.version}, archivo .apk`)
-      const rel = await fetch(`https://api.github.com/repos/${REPO}/releases/tags/mobile-v${j.version}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
-      const file = rel?.assets?.find((a) => /\.apk$/i.test(a.name))
-      if (file) setDl('apk', j.apk, `Versión ${j.version}, ${mb(file.size)}`)
-    })
-    .catch(() => setDl('apk', `https://github.com/${REPO}/releases`, 'Todas las versiones, en GitHub'))
-  await Promise.all([win, apk])
-  if (versions.win && versions.apk) {
-    const chip = document.getElementById('chipText')
-    gsap.to(chip, { opacity: 0, duration: 0.2, onComplete: () => {
-      chip.textContent = `Windows ${versions.win} y Android ${versions.apk}, recién salidas`
-      gsap.to(chip, { opacity: 1, duration: 0.35 })
-    } })
+  let v = null
+  try {
+    const r = await fetch(`${RAW}/versions.json?t=${Date.now()}`, { cache: 'no-store' })
+    if (r.ok) v = await r.json()
+  } catch { /* fall back below */ }
+  if (!v?.windows || !v?.android) {
+    // older fallback: the GitHub API (limited per visitor) and mobile.json
+    v = { windows: v?.windows ?? null, android: v?.android ?? null }
+    const [w, m] = await Promise.all([
+      v.windows ? null : fetch(`https://api.github.com/repos/${REPO}/releases/latest`).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      v.android ? null : fetch(`${RAW}/mobile.json?t=${Date.now()}`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+    ])
+    const exe = w?.assets?.find((a) => /\.exe$/i.test(a.name))
+    if (exe) v.windows = { version: w.tag_name.replace(/^v/, ''), url: exe.browser_download_url, size: exe.size }
+    if (m?.apk) v.android = { version: m.version, url: m.apk, size: null }
+  }
+  if (v.windows) setDl('win', v.windows.url, `Versión ${v.windows.version}${v.windows.size ? `, ${mb(v.windows.size)}` : ''}`)
+  else setDl('win', `https://github.com/${REPO}/releases/latest`, 'La última versión, en GitHub')
+  if (v.android) setDl('apk', v.android.url, `Versión ${v.android.version}, ${v.android.size ? mb(v.android.size) : 'archivo .apk'}`)
+  else setDl('apk', `https://github.com/${REPO}/releases`, 'Todas las versiones, en GitHub')
+  const text = v.windows && v.android ? `Windows ${v.windows.version} y Android ${v.android.version}, recién salidas` : null
+  const chip = document.getElementById('chipText')
+  if (text && chip.textContent !== text) {
+    gsap.to(chip, { opacity: 0, duration: 0.2, onComplete: () => { chip.textContent = text; gsap.to(chip, { opacity: 1, duration: 0.35 }) } })
   }
 }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) latest() })
 latest()
 
 /* ---------------------------------------------------------------- arrival */
