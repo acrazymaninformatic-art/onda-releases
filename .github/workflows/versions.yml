@@ -31,7 +31,7 @@ jobs:
           jq --slurpfile m mobile.json '
             def semver: ltrimstr("v") | split(".") | map(tonumber? // 0);
             ([.[] | select((.draft | not) and (.prerelease | not) and (.tag_name | test("^v[0-9]")))] | sort_by(.tag_name | semver) | last) as $w
-            | ($w.assets // [] | map(select(.name | test("\.exe$"; "i"))) | first) as $exe
+            | ($w.assets // [] | map(select(.name | ascii_downcase | endswith(".exe"))) | first) as $exe
             | ($m[0]) as $mob
             | ([.[].assets[]? | select(.browser_download_url == $mob.apk)] | first) as $apk
             | {
