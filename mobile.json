@@ -1,11 +1,11 @@
 {
-  "version": "1.0.17",
-  "build": 12,
-  "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.16/onda-1.0.16.apk",
+  "version": "1.0.18",
+  "build": 13,
+  "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.18/onda-1.0.18.apk",
   "web": {
-    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.17/onda-web-1.0.17.zip",
-    "version": "1.0.17",
-    "minBuild": 12
+    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.18/onda-web-1.0.18.zip",
+    "version": "1.0.18",
+    "minBuild": 13
   },
-  "notes": "- Mejoras variadas (46)"
+  "notes": ""
 }
