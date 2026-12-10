@@ -4,10 +4,19 @@
 <style>body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:48px auto;padding:0 20px;background:#141414;color:#eee}a{color:#e3d6a8}h2{margin-top:36px}</style></head>
 <body>
 <h1>Política de privacidad de Onda</h1>
-<p>Última actualización: 8 de diciembre de 2026</p>
+<p>Última actualización: 10 de diciembre de 2026</p>
 
 <h2>Qué guarda Onda</h2>
-<p>Onda guarda en tu dispositivo tu biblioteca (canciones que te gustan, playlists, radios y pódcasts guardados), tus ajustes y, si lo activas, tu historial de escucha. No hay servidores de Onda: nada de esto se envía a los desarrolladores.</p>
+<p>Onda guarda en tu dispositivo tu biblioteca (canciones que te gustan, playlists, radios y pódcasts guardados), tus ajustes y, si lo activas, tu historial de escucha. Tu biblioteca, tus ajustes y tu historial nunca se envían a los desarrolladores.</p>
+
+<h2>Registro de cuenta y avisos</h2>
+<p>Cuando inicias sesión, Onda registra tu cuenta en su servicio de cuentas (alojado en Supabase) para saber quién la usa y poder enviarte avisos importantes. Se guarda solo esto:</p>
+<ul>
+<li>Tu dirección de correo de Google, comprobada con Google en cada conexión. El token de Google se usa solo para esa comprobación y no se guarda.</li>
+<li>Un identificador aleatorio de cada dispositivo, el tipo de dispositivo (Windows o Android) y su modelo, la versión de Onda y el idioma.</li>
+<li>La fecha de la primera y la última conexión.</li>
+</ul>
+<p>Onda también consulta ese servicio para mostrarte avisos (novedades o mensajes importantes). Sin sesión iniciada, esa consulta solo envía el tipo de dispositivo y la versión de Onda. Puedes pedir que se borre tu registro escribiendo al contacto de abajo.</p>
 
 <h2>Inicio de sesión con Google y Google Drive</h2>
 <p>Si eliges sincronizar con Google, Onda pide solo dos permisos:</p>
@@ -31,5 +40,5 @@
 
 <hr>
 <h2>Privacy policy (English summary)</h2>
-<p>Onda stores your library, settings and optional listening history on your device. There are no Onda servers. If you sign in with Google, Onda requests only your email address and access to its own hidden app-data folder in your Google Drive (drive.appdata), used solely to sync your data between your devices. Onda cannot see any other Drive files, never sells or shares your data, and does not use it for ads. Onda's use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements. You can revoke access at myaccount.google.com/permissions and delete the hidden app data from Google Drive settings.</p>
+<p>Onda stores your library, settings and optional listening history on your device; they are never sent to the developers. When you sign in, Onda registers your account in its account service (hosted on Supabase): your Google email (verified with Google; the token is not stored), a random device ID, device type and model, app version, language and first/last connection dates. It is used to know who uses Onda and to show you important notices; you can ask for it to be deleted. If you sign in with Google, Onda requests only your email address and access to its own hidden app-data folder in your Google Drive (drive.appdata), used solely to sync your data between your devices. Onda cannot see any other Drive files, never sells or shares your data, and does not use it for ads. Onda's use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements. You can revoke access at myaccount.google.com/permissions and delete the hidden app data from Google Drive settings.</p>
 </body></html>
