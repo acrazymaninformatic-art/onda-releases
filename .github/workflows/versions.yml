@@ -1,0 +1,50 @@
+# Keeps versions.json (what the website shows and links) in step with every release: a new desktop
+# version (tag vX.Y.Z), a new phone version (mobile.json), a release edited or deleted. However it was
+# published (the release app, by hand, from another workflow with a token), this runs on its own.
+name: versions
+on:
+  release:
+    types: [published, edited, deleted, released]
+  push:
+    branches: [main]
+    paths: [mobile.json]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'   # a safety net, in case an event is ever missed
+permissions:
+  contents: write
+concurrency:
+  group: versions
+  cancel-in-progress: false
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write versions.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$REPO/releases?per_page=100" > releases.json
+          jq --slurpfile m mobile.json '
+            def semver: ltrimstr("v") | split(".") | map(tonumber? // 0);
+            ([.[] | select((.draft | not) and (.prerelease | not) and (.tag_name | test("^v[0-9]")))] | sort_by(.tag_name | semver) | last) as $w
+            | ($w.assets // [] | map(select(.name | test("\.exe$"; "i"))) | first) as $exe
+            | ($m[0]) as $mob
+            | ([.[].assets[]? | select(.browser_download_url == $mob.apk)] | first) as $apk
+            | {
+                windows: (if $exe then { version: ($w.tag_name | ltrimstr("v")), url: $exe.browser_download_url, size: $exe.size, published: $w.published_at } else null end),
+                android: { version: $mob.version, url: $mob.apk, size: ($apk.size // null) }
+              }' releases.json > versions.new.json
+          rm releases.json
+          if [ -f versions.json ] && cmp -s <(jq -S . versions.json) <(jq -S . versions.new.json); then
+            rm versions.new.json; echo "already up to date"; exit 0
+          fi
+          mv versions.new.json versions.json
+          git config user.name "onda-versions"
+          git config user.email "onda-versions@users.noreply.github.com"
+          git add versions.json
+          git commit -m "versions.json: Windows $(jq -r '.windows.version' versions.json), Android $(jq -r '.android.version' versions.json)"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
