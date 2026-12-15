@@ -1,11 +1,12 @@
 {
-  "version": "1.0.19",
-  "build": 14,
-  "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.19/onda-1.0.19.apk",
+  "version": "V2 BETA",
+  "number": "2.0.5",
+  "build": 22,
+  "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v2.0.5/onda-2.0.5.apk",
   "web": {
-    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v1.0.19/onda-web-1.0.19.zip",
-    "version": "1.0.19",
-    "minBuild": 14
+    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v2.0.5/onda-web-2.0.5.zip",
+    "version": "2.0.5",
+    "minBuild": 22
   },
-  "notes": "- Prueba V2 fase 3: En directo y Biblioteca a pantalla completa\n- Prueba V2 fase 2: Inicio con consola DJ y Explorar renovado\n- Prueba V2: más fluidez y mini-reproductor de cristal\n- Prueba V2 fase 1: estructura del móvil sin marco\n- Prueba: letra despejada en el móvil y arrastre sin tirones\n- Prueba: animaciones repasadas en toda la app\n- Prueba: avisos de mensajes y versiones nuevas que sí llegan\n- Prueba: fuera SoundCloud por completo\n- Prueba: tarjetas de «Para cada momento» rediseñadas\n- Prueba: Reproduciendo en el móvil se cierra deslizando y el título gira en un tambor\n- Prueba: cambio de canción inmediato y sin conexión espera en vez de saltar\n- Prueba: las canciones de YouTube se descargan enteras antes de sonar\n- Prueba: un solo reproductor (audio directo) que se recupera solo\n- Prueba: audio directo de YouTube, como las apps de YouTube Music\n- Prueba: reproductor incrustado oculto, búsqueda en todo YouTube y nueva pantalla de reproducción en el móvil\n- Reproducción de YouTube más rápida y sin cortes (prueba móvil)"
+  "notes": "- Onda V2 BETA: el móvil rediseñado por completo, con estilo Cristal y colores nuevos\n- Entrada 3D al abrir la app (se salta con un toque)\n- Inicio, Explorar, En directo, Biblioteca, Ajustes, arranque y estadísticas rehechos para el móvil\n- Reproduciendo, letra y cola nuevas: el mini se sube con el dedo, la carátula se desliza para cambiar de canción y la cola se reordena arrastrando\n- Menús, nueva playlist y escuchar juntos en hojas que suben desde abajo\n- El fondo y todos los colores siguen el color que elijas en Ajustes\n- Reproducción rehecha desde cero: la música suena en el reproductor de Android, fuera de la interfaz, con caché y la siguiente canción lista sin hueco\n- YouTube suena con el reproductor oficial: canciones enteras, sin parones y sin anuncios\n- Si una canción de YouTube no se puede reproducir así, pasa sola al otro reproductor en vez de saltarse\n- Radio, podcasts, canciones del teléfono y descargas en el reproductor de Android\n- La notificación y la pantalla de bloqueo siguen siempre lo que suena\n- «Informar de un problema» anota cada parón para encontrar su causa\n- Géneros distintos en Explorar y muchos arreglos de parones y sincronización"
 }
