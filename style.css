@@ -48,11 +48,11 @@ button, input { font: inherit; color: inherit; }
 .on-pc .actions .btn:first-child { order: 2; }
 
 /* the story: a stage held still while the scroll plays the film (frames drawn by main.js) */
-.story { position: relative; height: 560svh; }
-.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.story { position: relative; height: 560vh; height: 560lvh; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(transparent 38%, rgb(11 13 16 / 0.7) 64%, rgb(11 13 16 / 0.94)); }
-.chapter { position: absolute; z-index: 1; left: var(--side); right: var(--side); bottom: clamp(36px, 8vh, 88px); opacity: 0; visibility: hidden; will-change: opacity, transform; }
+.chapter { position: absolute; z-index: 1; left: var(--side); right: var(--side); bottom: clamp(36px, 8vh, 88px); bottom: calc(clamp(36px, 8svh, 88px) + 100lvh - 100svh); opacity: 0; visibility: hidden; will-change: opacity, transform; }
 .chapter h1 { max-width: 13em; }
 .chapter h2 { max-width: 12em; }
 .chapter p { color: var(--bone); margin-top: 18px; }
@@ -116,7 +116,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
 /* after the story: three loops rendered with Remotion that play on their own, ink on ink so their edges melt into the page */
-html { overscroll-behavior: none; }
+html, body { overscroll-behavior: none; }
 .loop { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--ink); -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent); mask-image: radial-gradient(closest-side, #000 70%, transparent); }
 .scenes { display: grid; gap: clamp(40px, 8vw, 120px); }
 .scene { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 5vw, 90px); align-items: center; opacity: 0; translate: 0 40px; scale: 0.97; transition: opacity 900ms cubic-bezier(0.23, 1, 0.32, 1), translate 900ms cubic-bezier(0.23, 1, 0.32, 1), scale 900ms cubic-bezier(0.23, 1, 0.32, 1); }

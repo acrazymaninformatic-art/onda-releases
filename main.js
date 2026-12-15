@@ -210,9 +210,11 @@ function tone(p, force) {
   $('.tone span').textContent = (lang === 'es' ? ES : EN)[name]
   draw()
 }
-const span = () => story.offsetHeight - innerHeight
+const span = () => story.offsetHeight - stage.clientHeight
+let p = 0
 function scrolled() {
-  const top = -story.getBoundingClientRect().top, p = Math.min(1, Math.max(0, top / span()))
+  const top = -story.getBoundingClientRect().top
+  p = Math.min(1, Math.max(0, top / span()))
   // the same film for everyone: it only moves when the visitor scrolls
   want = 1 + p * (N - 1)
   if (!raf) { prev = performance.now(); raf = requestAnimationFrame(glide) }
@@ -233,7 +235,17 @@ for (const a of $$('a[href^="#"]')) {
   a.onclick = (ev) => { ev.preventDefault(); scrollTo({ top: story.offsetTop + (+e.dataset.from + 0.06) * span(), behavior: 'smooth' }) }
 }
 addEventListener('scroll', scrolled, { passive: true })
-addEventListener('resize', () => { load(); paint(true); scrolled() })
+// the browser's bar showing or hiding changes nothing here; only a real change of size (turning the phone, full screen) does
+let size = stage.clientWidth + 'x' + stage.clientHeight
+addEventListener('resize', () => {
+  const s = stage.clientWidth + 'x' + stage.clientHeight
+  if (s === size) return
+  size = s
+  const inside = p > 0 && p < 1, keep = p
+  load(); paint(true)
+  if (inside) scrollTo({ top: story.offsetTop + keep * span(), behavior: 'instant' })
+  scrolled()
+})
 load()
 scrolled()
 speak()
