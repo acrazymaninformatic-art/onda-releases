@@ -114,3 +114,18 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
   :root { --glass: #1b2027; --mist: #e6e9ee; --rim: inset 0 0 0 2px #aab3bf; --edge: none; }
   .bar { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+
+/* after the story: three loops rendered with Remotion that play on their own, ink on ink so their edges melt into the page */
+html { overscroll-behavior: none; }
+.loop { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--ink); -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent); mask-image: radial-gradient(closest-side, #000 70%, transparent); }
+.scenes { display: grid; gap: clamp(40px, 8vw, 120px); }
+.scene { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 5vw, 90px); align-items: center; opacity: 0; translate: 0 40px; scale: 0.97; transition: opacity 900ms cubic-bezier(0.23, 1, 0.32, 1), translate 900ms cubic-bezier(0.23, 1, 0.32, 1), scale 900ms cubic-bezier(0.23, 1, 0.32, 1); }
+.scene.seen { opacity: 1; translate: 0 0; scale: 1; }
+.scene.flip .loop { order: 2; }
+.scene .loop { max-width: 600px; justify-self: center; }
+.scene p { margin-top: 20px; color: var(--mist); max-width: 34ch; }
+@media (max-width: 860px) {
+  .scene { grid-template-columns: 1fr; }
+  .scene.flip .loop { order: 0; }
+  .scene .loop { max-width: 440px; }
+}

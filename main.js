@@ -12,6 +12,9 @@ const EN = {
   pTitle: 'Made anew for your phone', pText: 'Glass, gestures that follow your finger and everything within reach of your thumb. It keeps playing with the screen off, and your library is kept in your own Google Drive.',
   cTitle: 'Make it your colour', cText: 'The app’s buttons are whatever colour you say.',
   ember: 'Ember', sea: 'Sea', violet: 'Violet', green: 'Green',
+  bTitle: 'One leaves, the next arrives', bText: 'At the end of every song, the next one weaves into it. No silences, no jumps in volume.',
+  sTitle: 'It never stops', sText: 'With the screen off, from the widget or with your phone locked: the music keeps playing.',
+  tTitle: 'Hear the same thing, at once', tText: 'Make a room, share the code and everyone hears the same song at the same second, each on their own phone. Whoever joins asks first, and you decide.',
   fTitle: 'And also',
   listen: 'For listening',
   listen0: 'Lyrics that follow the song', listen0d: 'Line by line, and translated into your language if you like.',
@@ -235,3 +238,25 @@ load()
 scrolled()
 speak()
 latest()
+
+/* ---- the loops: loaded when they come near, playing only while they can be seen ---- */
+const loops = $$('.loop')
+for (const v of loops) v.poster = v.dataset.src + '.webp'
+const watch = new IntersectionObserver((list) => {
+  for (const e of list) {
+    const v = e.target
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src + '.mp4'; v.play().catch(() => { /* battery saver: the still stays */ }) } else v.pause()
+  }
+}, { rootMargin: '20% 0px' })
+loops.forEach((v) => watch.observe(v))
+const reveal = new IntersectionObserver((list) => { for (const e of list) if (e.isIntersecting) { e.target.classList.add('seen'); reveal.unobserve(e.target) } }, { threshold: 0.25 })
+$$('.scene').forEach((e) => reveal.observe(e))
+
+/* ---- on an Android phone the page takes the whole screen at the first touch (browsers only allow it after one) ---- */
+if (document.fullscreenEnabled && matchMedia('(pointer: coarse)').matches && /Android/i.test(navigator.userAgent)) {
+  const whole = () => {
+    removeEventListener('pointerup', whole)
+    document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => { /* the browser said no: the page works the same */ })
+  }
+  addEventListener('pointerup', whole)
+}
