@@ -1,12 +1,12 @@
 {
   "version": "V2 BETA",
-  "number": "2.0.5",
-  "build": 22,
-  "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v2.0.5/onda-2.0.5.apk",
+  "number": "2.0.6",
+  "build": 23,
+  "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v2.0.6/onda-2.0.6.apk",
   "web": {
-    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v2.0.5/onda-web-2.0.5.zip",
-    "version": "2.0.5",
-    "minBuild": 22
+    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v2.0.6/onda-web-2.0.6.zip",
+    "version": "2.0.6",
+    "minBuild": 23
   },
-  "notes": "- Onda V2 BETA: el móvil rediseñado por completo, con estilo Cristal y colores nuevos\n- Entrada 3D al abrir la app (se salta con un toque)\n- Inicio, Explorar, En directo, Biblioteca, Ajustes, arranque y estadísticas rehechos para el móvil\n- Reproduciendo, letra y cola nuevas: el mini se sube con el dedo, la carátula se desliza para cambiar de canción y la cola se reordena arrastrando\n- Menús, nueva playlist y escuchar juntos en hojas que suben desde abajo\n- El fondo y todos los colores siguen el color que elijas en Ajustes\n- Reproducción rehecha desde cero: la música suena en el reproductor de Android, fuera de la interfaz, con caché y la siguiente canción lista sin hueco\n- YouTube suena con el reproductor oficial: canciones enteras, sin parones y sin anuncios\n- Si una canción de YouTube no se puede reproducir así, pasa sola al otro reproductor en vez de saltarse\n- Radio, podcasts, canciones del teléfono y descargas en el reproductor de Android\n- La notificación y la pantalla de bloqueo siguen siempre lo que suena\n- «Informar de un problema» anota cada parón para encontrar su causa\n- Géneros distintos en Explorar y muchos arreglos de parones y sincronización"
+  "notes": "- Tu año en Onda, rehecho: estilo póster, 16 capítulos y un test para adivinar tu canción del año\n- El vídeo de tu resumen se crea en segundos, con tu canción de fondo, y se comparte directo a WhatsApp o Instagram\n- Nuevo resumen del mes, con aviso el día 1\n- El DJ de Onda tiene su propia pestaña, entre Explorar y En directo\n- Inicio: tu racha de días, tu artista de la semana y el DJ y tu año más a mano\n- Con datos móviles las canciones arrancan siempre, y el ahorro de datos gasta menos de verdad\n- Android Auto: cambia de canción sin pausar, y ahora tiene el DJ, Me gusta, Recientes y tus listas\n- Búsqueda en una sola lista: todo lo que encuentra es una canción que puedes poner\n- Importar desde Exportify más fiable (CSV, ZIP de «Export All»), con un tutorial animado paso a paso\n- Informar de un problema ya no se queda esperando: siempre ves si se envió\n- Pódcast: descargas solo con Wi-Fi si quieres, y un botón para borrarlas todas\n- Escuchar juntos: compara tu año con el resto de la sala"
 }
