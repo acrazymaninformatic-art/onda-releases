@@ -1,12 +1,12 @@
 {
   "version": "V2 BETA",
-  "number": "2.0.6",
-  "build": 23,
-  "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v2.0.6/onda-2.0.6.apk",
+  "number": "2.0.7",
+  "build": 24,
+  "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v2.0.7/onda-2.0.7.apk",
   "web": {
-    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v2.0.6/onda-web-2.0.6.zip",
-    "version": "2.0.6",
-    "minBuild": 23
+    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v2.0.7/onda-web-2.0.7.zip",
+    "version": "2.0.7",
+    "minBuild": 24
   },
-  "notes": "- Tu año en Onda, rehecho: estilo póster, 16 capítulos y un test para adivinar tu canción del año\n- El vídeo de tu resumen se crea en segundos, con tu canción de fondo, y se comparte directo a WhatsApp o Instagram\n- Nuevo resumen del mes, con aviso el día 1\n- El DJ de Onda tiene su propia pestaña, entre Explorar y En directo\n- Inicio: tu racha de días, tu artista de la semana y el DJ y tu año más a mano\n- Con datos móviles las canciones arrancan siempre, y el ahorro de datos gasta menos de verdad\n- Android Auto: cambia de canción sin pausar, y ahora tiene el DJ, Me gusta, Recientes y tus listas\n- Búsqueda en una sola lista: todo lo que encuentra es una canción que puedes poner\n- Importar desde Exportify más fiable (CSV, ZIP de «Export All»), con un tutorial animado paso a paso\n- Informar de un problema ya no se queda esperando: siempre ves si se envió\n- Pódcast: descargas solo con Wi-Fi si quieres, y un botón para borrarlas todas\n- Escuchar juntos: compara tu año con el resto de la sala"
+  "notes": "- Llamadas, TikTok o cualquier otra app pausan Onda, y cuando terminan Onda sigue sola. En Android Auto, si la para la radio del coche, le das tú a play.\n- Volumen 2x en Reproduciendo, para móviles que suenan bajo al 100 %.\n- Reproduciendo: fondo con los colores de la portada, botones en burbuja y al bajarla se convierte en el mini reproductor.\n- Tu año va fluido en el móvil: ya salen todos los números, textos y animaciones."
 }
