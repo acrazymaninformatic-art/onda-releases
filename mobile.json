@@ -1,12 +1,21 @@
 {
-  "version": "V2 BETA",
-  "number": "2.0.7",
-  "build": 24,
-  "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v2.0.7/onda-2.0.7.apk",
-  "web": {
-    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v2.0.7/onda-web-2.0.7.zip",
-    "version": "2.0.7",
-    "minBuild": 24
+  "version": "2.0.8",
+  "number": "2.0.8",
+  "name": "V2 BETA",
+  "build": 25,
+  "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v2.0.8/onda-2.0.8.apk",
+  "apkSig": {
+    "version": "2.0.8",
+    "build": 25,
+    "sha256": "1f3a8ec8df722b564b081ba48f8a2954ba56de4443006015ca542de4adbcf30b",
+    "sig": "MEYCIQDgTZByfpy57780g95yzJDYlkQVaIv6u51dl9KPP+HFyQIhAJiRiwpzhVT5w5YDQGz03vlh9x3HF52LBPP1I1e0bPg+"
   },
-  "notes": "- Llamadas, TikTok o cualquier otra app pausan Onda, y cuando terminan Onda sigue sola. En Android Auto, si la para la radio del coche, le das tú a play.\n- Volumen 2x en Reproduciendo, para móviles que suenan bajo al 100 %.\n- Reproduciendo: fondo con los colores de la portada, botones en burbuja y al bajarla se convierte en el mini reproductor.\n- Tu año va fluido en el móvil: ya salen todos los números, textos y animaciones."
+  "web": {
+    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v2.0.8/onda-web-2.0.8.zip",
+    "version": "2.0.8",
+    "minBuild": 25,
+    "sha256": "e29f4b037eba1f40d58248b78daf82d4732f4d90fd8210ddb75ea2cd483fcb92",
+    "sig": "MEUCICvAP8sO/lpcZdmeWschpkLgGOLNAIwtMZAuvOj7ZxgSAiEA0OvPFVgmSJwj6z9A1U5HF/RZeae8c+Gk3+Tymc+qNcg="
+  },
+  "notes": "- Chromecast: envía la música a tu tele o altavoz desde Reproduciendo.\n- Historial de escucha en Biblioteca: búscalo, vuelve a ponerlo o borra lo que quieras.\n- Letra a pantalla completa con la línea actual resaltada; toca una línea para saltar a ella.\n- Escuchar juntos: una lista compartida que toda la sala puede editar y guardar en sus playlists.\n- Añadir a una lista desde Reproduciendo y el mini reproductor; el botón 1x/2x lleva altavoz.\n- Animaciones nuevas: la portada nueva empuja a la anterior, el fondo cambia de color suavemente, el corazón late y las listas entran escalonadas. Al cerrar Reproduciendo, la portada vuela al mini reproductor.\n- En tablet y en horizontal, pestañas laterales e Inicio y Reproduciendo en columnas.\n- Sin conexión: esqueletos de carga, aviso claro y recarga automática al volver la conexión.\n- Avisos de versión nueva aunque Onda esté cerrada, en cualquier móvil.\n- Llamadas y otras apps pausan Onda y luego sigue sola; colores de Configuración fieles y degradado de la portada siempre visible.\n- Seguridad: las actualizaciones van firmadas y Onda solo instala las que firma su autor."
 }
