@@ -1,0 +1,27 @@
+{
+  "name": "onda-web-studio",
+  "private": true,
+  "description": "Escenas 3D de la web de Onda (Remotion + three.js). Se renderizan a secuencias WebP en ../media/seq.",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "screens": "node scripts/screens.mjs",
+    "render": "node scripts/render.mjs"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/bundler": "^4.0.550",
+    "@remotion/cli": "^4.0.550",
+    "@remotion/renderer": "^4.0.550",
+    "@remotion/three": "^4.0.550",
+    "react": "19.2",
+    "react-dom": "19.2",
+    "remotion": "^4.0.550",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/three": "^0.187.0",
+    "typescript": "^7.1.2"
+  }
+}

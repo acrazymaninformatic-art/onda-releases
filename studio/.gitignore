@@ -1,0 +1,3 @@
+node_modules/
+# texturas generadas con `npm run screens` (las capturas de Windows, .webp, sí se guardan)
+public/tex/*.png
