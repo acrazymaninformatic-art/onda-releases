@@ -1,44 +1,152 @@
-<!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Onda · Política de privacidad</title>
-<style>body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:48px auto;padding:0 20px;background:#0b0d10;color:#eee}a{color:#ff8f4d}h2{margin-top:36px}</style></head>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacidad en Onda</title>
+  <meta name="description" content="Qué guarda Onda, qué recibe su autor, con qué servicios se conecta y cómo borrarlo todo.">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="img/mark.svg" type="image/svg+xml">
+  <style>
+    @font-face { font-family: Anybody; src: url(fonts/anybody-latin-wdth-normal.woff2) format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+    @font-face { font-family: Hanken; src: url(fonts/hanken-grotesk-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+    :root { color-scheme: dark; }
+    body { margin: 0; background: #0b0d10; color: #e3e7ed; font: 18px/1.6 Hanken, system-ui, sans-serif; }
+    main { max-width: 44rem; margin: 0 auto; padding: 32px 20px 96px; }
+    h1, h2 { font-family: Anybody, Hanken, sans-serif; font-weight: 640; font-stretch: 94%; letter-spacing: -0.02em; line-height: 1.1; color: #f2f4f7; text-wrap: balance; }
+    h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); margin: 40px 0 12px; }
+    h2 { font-size: 1.6rem; margin: 48px 0 10px; }
+    a { color: #ff8f4d; text-underline-offset: 0.2em; }
+    a:focus-visible { outline: 2px solid #ff8f4d; outline-offset: 4px; border-radius: 6px; }
+    li { margin: 8px 0; }
+    ul { padding-left: 1.2em; }
+    nav { display: flex; justify-content: space-between; gap: 20px; }
+    nav a { display: flex; align-items: center; min-height: 44px; }
+    article + article { margin-top: 88px; padding-top: 24px; border-top: 1px solid rgb(255 255 255 / 0.16); }
+  </style>
+</head>
 <body>
-<h1>Política de privacidad de Onda</h1>
-<p>Última actualización: 10 de diciembre de 2026</p>
+<main>
+<nav><a href="./">Volver a Onda</a><a href="#en" lang="en">In English</a></nav>
 
-<h2>Qué guarda Onda</h2>
-<p>Onda guarda en tu dispositivo tu biblioteca (canciones que te gustan, playlists, radios y pódcasts guardados), tus ajustes y, si lo activas, tu historial de escucha. Tu biblioteca, tus ajustes y tu historial nunca se envían a los desarrolladores.</p>
+<article>
+<h1>Privacidad en Onda</h1>
+<p>Última actualización: 21 de diciembre de 2026</p>
+<p>En corto: lo que escuchas se queda en tus dispositivos y en tu propio Google Drive. El autor de Onda sabe qué cuentas la usan, en qué dispositivos y qué días. No hay publicidad y tus datos no se venden.</p>
 
-<h2>Registro de cuenta y avisos</h2>
-<p>Cuando inicias sesión, Onda registra tu cuenta en su servicio de cuentas (alojado en Supabase) para saber quién la usa y poder enviarte avisos importantes. Se guarda solo esto:</p>
+<h2>Lo que se queda contigo</h2>
+<p>Tu biblioteca (me gusta, playlists, radios y pódcasts), tus ajustes y tu historial de escucha se guardan en tu dispositivo y en tu Google Drive. No se envían al autor de Onda.</p>
+
+<h2>Entrar con Google y tu Drive</h2>
+<p>Onda pide entrar con una cuenta de Google al empezar, con solo dos permisos:</p>
 <ul>
-<li>Tu dirección de correo de Google, comprobada con Google en cada conexión. El token de Google se usa solo para esa comprobación y no se guarda.</li>
-<li>Un identificador aleatorio de cada dispositivo, el tipo de dispositivo (Windows o Android) y su modelo, la versión de Onda y el idioma.</li>
-<li>La fecha de la primera y la última conexión.</li>
+<li><b>Tu correo</b> (email, openid), para saber con qué cuenta has entrado.</li>
+<li><b>Su propia carpeta en tu Drive</b> (drive.appdata), oculta y solo visible para Onda. Ahí guarda la copia de tu biblioteca, ajustes, historial y lo que estabas escuchando, para tenerlo igual en tus otros dispositivos.</li>
 </ul>
-<p>Onda también consulta ese servicio para mostrarte avisos (novedades o mensajes importantes). Sin sesión iniciada, esa consulta solo envía el tipo de dispositivo y la versión de Onda. Puedes pedir que se borre tu registro escribiendo al contacto de abajo.</p>
+<p>Onda no puede ver ni cambiar nada más de tu Drive. Esa copia viaja directamente entre tu dispositivo y Google. El uso de la información recibida de las API de Google cumple la <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de datos de usuario de los servicios de API de Google</a>, incluidos los requisitos de uso limitado.</p>
 
-<h2>Inicio de sesión con Google y Google Drive</h2>
-<p>Si eliges sincronizar con Google, Onda pide solo dos permisos:</p>
+<h2>Lo que recibe el autor de Onda</h2>
+<p>Al abrir la app con la sesión iniciada, y cada cierto tiempo, Onda lo anota en su servicio de cuentas, alojado en Supabase. Sirve para saber cuánta gente la usa y para enviar avisos importantes. Se guarda:</p>
 <ul>
-<li><b>Tu dirección de correo</b> (email, openid): para mostrar con qué cuenta has iniciado sesión.</li>
-<li><b>La carpeta de datos de la aplicación en tu Google Drive</b> (drive.appdata): una carpeta privada y oculta que solo Onda puede ver. Ahí guarda una copia de tu biblioteca, ajustes, historial y lo que estabas escuchando, para tenerlos iguales en tus otros dispositivos.</li>
+<li>Tu correo y el identificador de tu cuenta de Google. El permiso de acceso se comprueba con Google en ese momento y no se guarda.</li>
+<li>De cada dispositivo: un identificador aleatorio, si es Windows o Android, el modelo y el idioma.</li>
+<li>La versión de Onda que usas y las que has usado antes.</li>
+<li>La fecha de la primera y la última conexión, y los días en que has abierto Onda.</li>
+<li>Qué avisos ha recibido cada dispositivo.</li>
 </ul>
-<p>Onda no puede ver ni modificar ningún otro archivo de tu Drive. Los datos viajan directamente entre tu dispositivo y Google; no pasan por terceros. El uso de la información recibida de las APIs de Google cumple la <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de datos de usuario de los servicios de API de Google</a>, incluidos los requisitos de uso limitado.</p>
+<p>Sin sesión iniciada, Onda solo pregunta si hay avisos nuevos, diciendo si es Windows o Android.</p>
 
-<h2>Compartir y vender datos</h2>
-<p>Onda no vende, comparte ni cede tus datos a nadie, y no los usa para publicidad.</p>
+<h2>Si cuentas un problema</h2>
+<p>«Reportar un problema» envía lo que escribes, la parte de la app, cada cuánto pasa, la versión, el sistema, el modelo, el idioma y el identificador del dispositivo. Con la sesión iniciada incluye también tu correo. Solo se envía cuando tú lo mandas.</p>
 
-<h2>Servicios de terceros</h2>
-<p>Para buscar y reproducir música, Onda se conecta a servicios como YouTube Music, LRCLIB (letras) o Radio Browser. Esas peticiones se rigen por las políticas de cada servicio.</p>
+<h2>Otros servicios con los que habla Onda</h2>
+<p>Para funcionar, la app se conecta directamente a estos servicios. Como cualquier web que visitas, ven tu dirección IP y lo que se les pide, y cada uno tiene su propia política:</p>
+<ul>
+<li><b>YouTube Music</b>: buscar y reproducir música.</li>
+<li><b>Radio Browser</b> y las propias emisoras: la radio en directo.</li>
+<li><b>Apple (iTunes)</b>: buscar pódcasts y portadas animadas.</li>
+<li><b>Deezer</b>: datos de las canciones, como el ritmo, a partir del título y el artista.</li>
+<li><b>LRCLIB</b>: las letras. <b>Google Translate</b>: su traducción, si la pides.</li>
+<li><b>Spotify</b> y otros: solo cuando importas una playlist.</li>
+<li><b>PeerJS</b>: presenta entre sí los dispositivos de «Escuchar juntos» con el código de la sala. Después se conectan directamente entre ellos, así que quien está en la sala puede llegar a ver tu dirección IP.</li>
+<li><b>ImgBB, Postimages y Catbox</b>: las portadas de la comunidad que ofrece la app.</li>
+<li><b>GitHub</b>: las versiones nuevas.</li>
+</ul>
+
+<h2>Esta web</h2>
+<p>No usa cookies ni mide las visitas. Recuerda en tu navegador el idioma que eliges. Está alojada en GitHub Pages, que registra las direcciones IP por seguridad.</p>
 
 <h2>Borrar tus datos</h2>
-<p>En Onda, Ajustes → Sincronización → Dejar de sincronizar cierra la sesión. Para borrar la copia de Drive: Google Drive → Configuración → Gestionar aplicaciones → Onda → Eliminar datos ocultos de la aplicación. También puedes retirar el acceso en <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Desinstalar Onda borra los datos locales.</p>
+<ul>
+<li><b>Lo que tiene el autor:</b> pídelo desde la app, con la sesión iniciada, en Ajustes → Reportar un problema. Es privado y así se comprueba que la cuenta es tuya.</li>
+<li><b>La copia de Drive:</b> Google Drive → Configuración → Gestionar aplicaciones → Onda → Eliminar datos ocultos de la aplicación.</li>
+<li><b>El acceso a tu cuenta:</b> retíralo en <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+<li><b>Lo de tu dispositivo:</b> se borra al desinstalar Onda.</li>
+</ul>
 
-<h2>Contacto</h2>
-<p>Dudas o solicitudes: <a href="https://github.com/acrazymaninformatic-art/onda-releases/issues">github.com/acrazymaninformatic-art/onda-releases/issues</a>.</p>
+<h2>Preguntas</h2>
+<p>En <a href="https://github.com/acrazymaninformatic-art/onda-releases/issues">GitHub</a>. Es un sitio público: no escribas ahí tu correo ni ningún dato personal.</p>
+</article>
 
-<hr>
-<h2>Privacy policy (English summary)</h2>
-<p>Onda stores your library, settings and optional listening history on your device; they are never sent to the developers. When you sign in, Onda registers your account in its account service (hosted on Supabase): your Google email (verified with Google; the token is not stored), a random device ID, device type and model, app version, language and first/last connection dates. It is used to know who uses Onda and to show you important notices; you can ask for it to be deleted. If you sign in with Google, Onda requests only your email address and access to its own hidden app-data folder in your Google Drive (drive.appdata), used solely to sync your data between your devices. Onda cannot see any other Drive files, never sells or shares your data, and does not use it for ads. Onda's use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements. You can revoke access at myaccount.google.com/permissions and delete the hidden app data from Google Drive settings.</p>
-</body></html>
+<article id="en" lang="en">
+<h1>Privacy in Onda</h1>
+<p>Last updated: 21 December 2026</p>
+<p>In short: what you play stays on your devices and in your own Google Drive. Onda’s author knows which accounts use it, on which devices and on which days. There are no ads and your data is not sold.</p>
+
+<h2>What stays with you</h2>
+<p>Your library (likes, playlists, radio stations and podcasts), your settings and your listening history are kept on your device and in your Google Drive. They are not sent to Onda’s author.</p>
+
+<h2>Signing in with Google, and your Drive</h2>
+<p>Onda asks you to sign in with a Google account at the start, with just two permissions:</p>
+<ul>
+<li><b>Your email</b> (email, openid), to know which account you signed in with.</li>
+<li><b>Its own folder in your Drive</b> (drive.appdata), hidden and visible only to Onda. It keeps the copy of your library, settings, history and what you were playing, so your other devices have the same.</li>
+</ul>
+<p>Onda can’t see or change anything else in your Drive. That copy travels directly between your device and Google. Onda’s use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+<h2>What Onda’s author receives</h2>
+<p>When you open the app signed in, and every so often, Onda notes it in its account service, hosted on Supabase. It is used to know how many people use Onda and to send important notices. It keeps:</p>
+<ul>
+<li>Your email and your Google account identifier. The access token is checked with Google at that moment and is not kept.</li>
+<li>For each device: a random identifier, whether it is Windows or Android, the model and the language.</li>
+<li>The version of Onda you use and the ones you used before.</li>
+<li>The dates of your first and last connection, and the days on which you opened Onda.</li>
+<li>Which notices each device has received.</li>
+</ul>
+<p>Signed out, Onda only asks whether there are new notices, saying if it is Windows or Android.</p>
+
+<h2>If you report a problem</h2>
+<p>“Report a problem” sends what you write, the part of the app, how often it happens, the version, the system, the model, the language and the device identifier. If you are signed in it also includes your email. It is only sent when you send it.</p>
+
+<h2>Other services Onda talks to</h2>
+<p>To work, the app connects directly to these services. Like any site you visit, they see your IP address and what is asked of them, and each has its own policy:</p>
+<ul>
+<li><b>YouTube Music</b>: finding and playing music.</li>
+<li><b>Radio Browser</b> and the stations themselves: live radio.</li>
+<li><b>Apple (iTunes)</b>: finding podcasts and animated covers.</li>
+<li><b>Deezer</b>: song details, such as tempo, from the title and artist.</li>
+<li><b>LRCLIB</b>: lyrics. <b>Google Translate</b>: their translation, if you ask for it.</li>
+<li><b>Spotify</b> and others: only when you import a playlist.</li>
+<li><b>PeerJS</b>: introduces the devices in “Listen together” to each other by room code. After that they connect directly, so people in the room may be able to see your IP address.</li>
+<li><b>ImgBB, Postimages and Catbox</b>: the community covers the app offers.</li>
+<li><b>GitHub</b>: new versions.</li>
+</ul>
+
+<h2>This website</h2>
+<p>It uses no cookies and doesn’t measure visits. It remembers in your browser the language you choose. It is hosted on GitHub Pages, which logs IP addresses for security.</p>
+
+<h2>Deleting your data</h2>
+<ul>
+<li><b>What the author has:</b> ask from the app, signed in, under Settings → Report a problem. It is private, and it shows the account is yours.</li>
+<li><b>The copy in Drive:</b> Google Drive → Settings → Manage apps → Onda → Delete hidden app data.</li>
+<li><b>Access to your account:</b> remove it at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+<li><b>What is on your device:</b> it goes when you uninstall Onda.</li>
+</ul>
+
+<h2>Questions</h2>
+<p>On <a href="https://github.com/acrazymaninformatic-art/onda-releases/issues">GitHub</a>. It is a public place: don’t post your email or any personal details there.</p>
+</article>
+</main>
+</body>
+</html>

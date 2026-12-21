@@ -1,0 +1,216 @@
+<!doctype html>
+<!-- Written by web/build.mjs from web/page.html and web/text.mjs: change those, not this file. -->
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{title}}</title>
+  <meta name="description" content="{{desc}}">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="{{url}}">
+  <link rel="alternate" hreflang="es" href="{{site}}">
+  <link rel="alternate" hreflang="en" href="{{site}}en/">
+  <link rel="alternate" hreflang="x-default" href="{{site}}">
+  <link rel="icon" href="{{root}}img/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{root}}img/icon-180.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Onda">
+  <meta property="og:url" content="{{url}}">
+  <meta property="og:locale" content="{{locale}}">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{ogDesc}}">
+  <meta property="og:image" content="{{site}}img/og-{{lang}}.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="{{root}}fonts/anybody-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{root}}fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="{{root}}sound.js">
+  <link rel="modulepreload" href="{{root}}wave.js">
+  <link rel="stylesheet" href="{{root}}style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Onda","applicationCategory":"MultimediaApplication","operatingSystem":"Android 8+, Windows 10, Windows 11","url":"{{url}}","image":"{{site}}img/icon-180.png","description":"{{desc}}","inLanguage":["es","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+</head>
+<body>
+  <a class="skip" href="#una">{{skip}}</a>
+
+  <header class="bar">
+    <a class="brand" href="#top"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25"/><path d="M18 32C22.700 24.500 27.300 24.500 32 32S41.300 39.500 46 32"/></svg>Onda</a>
+    <nav aria-label="{{nav}}">
+      <a href="#mezcla">{{navMix}}</a>
+      <a href="#letras">{{navLyrics}}</a>
+      <a href="#pc">{{navPc}}</a>
+      <a href="#preguntas">{{navFaq}}</a>
+    </nav>
+    <a class="lang" href="{{other}}" lang="{{otherLang}}" hreflang="{{otherLang}}">{{otherName}}</a>
+    <a class="btn small" href="#descargar">{{get}}</a>
+  </header>
+  <aside class="offer" lang="{{otherLang}}" hidden><span>{{offer}}</span><a href="{{other}}">{{offerGo}}</a><button type="button" aria-label="{{offerNo}}">×</button></aside>
+
+  <main id="top">
+    <section class="hero">
+      <canvas class="wave" aria-hidden="true"></canvas>
+      <div class="copy">
+        <h1>{{h1}}</h1>
+        <p>{{sub}}</p>
+        <div class="actions">
+          <a class="btn" data-dl="apk" href="{{releases}}">{{getApk}}</a>
+          <a class="btn glass" data-dl="win" href="{{releases}}/latest">{{getWin}}</a>
+        </div>
+      </div>
+      <div class="demo" id="demo">
+        {{>phone}}
+        <p class="try"><b>{{tryIt}}</b> {{tryNote}}</p>
+      </div>
+    </section>
+
+    <section class="one" id="una">
+      <div class="hold">
+        <div class="head">
+          <h2>{{oneTitle}}</h2>
+          <p>{{oneText}}</p>
+        </div>
+        <div class="join">
+          <svg class="threads" aria-hidden="true"></svg>
+          <ul class="from">
+          {{#sources}}
+          </ul>
+          <div class="queue">
+            <h3>{{queueTitle}}</h3>
+            <ol>
+            {{#queue}}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mix" id="mezcla">
+      <div class="head">
+        <h2>{{mixTitle}}</h2>
+        <p>{{mixText}}</p>
+      </div>
+      <div class="sides">
+        <p><img src="{{root}}img/covers/verano.svg" alt="" width="64" height="64"><span><small>{{mixOut}}</small><b>Verano largo</b><small>98 bpm · {{key}}</small></span></p>
+        <output class="tempo" for="cross" aria-live="off"><b>98</b><small>bpm</small></output>
+        <p><span><small>{{mixIn}}</small><b>Luz de marzo</b><small>108 bpm · {{keyB}}</small></span><img src="{{root}}img/covers/marzo.svg" alt="" width="64" height="64"></p>
+      </div>
+      <div class="deck">
+        <canvas aria-hidden="true"></canvas>
+        <input id="cross" type="range" min="0" max="100" value="38" aria-label="{{mixLabel}}">
+      </div>
+      <div class="actions">
+        <button class="btn" type="button" id="mixplay">{{@play}}{{@pause}}<span>{{mixPlay}}</span></button>
+        <button class="btn glass" type="button" id="mixauto">{{mixAuto}}</button>
+      </div>
+    </section>
+
+    <section class="words" id="letras">
+      <div class="head">
+        <h2>{{lyrTitle}}</h2>
+        <p>{{lyrText}}</p>
+        <div class="actions">
+          <button class="btn glass" type="button" id="lyrplay">{{@play}}{{@pause}}<span>{{lyrPlay}}</span></button>
+          <label class="switch"><input type="checkbox" id="translate" checked><i aria-hidden="true"></i>{{lyrTranslate}}</label>
+        </div>
+      </div>
+      <ol class="lines translated">
+          {{#lyrics}}
+      </ol>
+    </section>
+
+    <section class="room" id="juntos">
+      <div class="head">
+        <h2>{{togTitle}}</h2>
+        <p>{{togText}}</p>
+      </div>
+      <div class="sala">
+        <div class="salatop"><h3>{{room}}</h3><p><small>{{code}}</small> <b>K7QM2X</b></p></div>
+        <ul>
+          <li style="--c:#f0722b"><span class="who">T</span><b>{{you}}</b><canvas aria-hidden="true"></canvas><time>0:00</time></li>
+          <li style="--c:#5fd0de"><span class="who">L</span><b>Lucía</b><canvas aria-hidden="true"></canvas><time>0:00</time></li>
+          <li style="--c:#b79bff"><span class="who">M</span><b>Marc</b><canvas aria-hidden="true"></canvas><time>0:00</time></li>
+          <li style="--c:#57d394" id="dani" hidden><span class="who">D</span><b>Dani</b><canvas aria-hidden="true"></canvas><time>0:00</time></li>
+        </ul>
+        <div class="knock"><p role="status">{{wants}}</p><button class="btn small" type="button" data-allow>{{allow}}</button><button class="btn small glass" type="button" data-deny>{{notNow}}</button></div>
+        <p class="fine">{{roomFoot}}</p>
+      </div>
+    </section>
+
+    <section class="colour" id="color">
+      <div class="head">
+        <h2>{{colTitle}}</h2>
+        <p>{{colText}}</p>
+      </div>
+      <div class="hue">
+        <input type="range" id="hue" min="0" max="359" value="48" aria-label="{{colLabel}}">
+      </div>
+      <div class="tones">
+        <button type="button" data-hue="48" style="--h:48;--ch:.17" aria-pressed="true"><i></i>{{ember}}</button>
+        <button type="button" data-hue="205" style="--h:205;--ch:.12" aria-pressed="false"><i></i>{{sea}}</button>
+        <button type="button" data-hue="295" style="--h:295;--ch:.17" aria-pressed="false"><i></i>{{violet}}</button>
+        <button type="button" data-hue="155" style="--h:155;--ch:.14" aria-pressed="false"><i></i>{{green}}</button>
+      </div>
+    </section>
+
+    <section class="pc" id="pc">
+      <div class="head">
+        <h2>{{pcTitle}}</h2>
+        <p>{{pcText}}</p>
+        <a class="btn glass" data-dl="win" href="{{releases}}/latest">{{getWin}}</a>
+      </div>
+      <img src="{{root}}img/pc-1600.webp" srcset="{{root}}img/pc-900.webp 900w, {{root}}img/pc-1600.webp 1600w" sizes="(max-width: 860px) 130vw, 62vw" width="1600" height="1000" loading="lazy" alt="{{pcAlt}}">
+    </section>
+
+    <section class="more">
+      <h2>{{moreTitle}}</h2>
+      <dl>
+        {{#more}}
+      </dl>
+    </section>
+
+    <section class="faq" id="preguntas">
+      <h2>{{faqTitle}}</h2>
+      <div>
+        {{#faq}}
+      </div>
+    </section>
+
+    <section class="get" id="descargar">
+      <h2>{{getTitle}}</h2>
+      <div class="two">
+        <div>
+          <a class="btn big" data-dl="apk" href="{{releases}}">{{getApk}}</a>
+          <p class="meta" data-meta="apk">{{needApk}}</p>
+          <p>{{helpApk}}</p>
+        </div>
+        <div>
+          <a class="btn big glass" data-dl="win" href="{{releases}}/latest">{{getWin}}</a>
+          <p class="meta" data-meta="win">{{needWin}}</p>
+          <p>{{helpWin}}</p>
+        </div>
+      </div>
+      <p class="account">{{@lock}}{{needAccount}}</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>{{legal}}</span>
+    <a href="{{root}}privacy.html">{{privacy}}</a>
+    <a href="{{releases}}">{{all}}</a>
+    <a href="https://github.com/acrazymaninformatic-art/onda-releases/issues">{{problem}}</a>
+  </footer>
+
+  <div class="dock" inert>
+    <img src="{{root}}img/covers/verano.svg" alt="" data-cover width="44" height="44">
+    <span><b data-title>Verano largo</b><small data-artist>Sal y Humo</small></span>
+    <button type="button" data-toggle data-label aria-label="{{playWord}}">{{@play}}{{@pause}}</button>
+    <button type="button" data-skip="1" aria-label="{{next}}">{{@next}}</button>
+    <a class="btn small" href="#descargar">{{get}}</a>
+    <i class="prog" data-prog></i>
+  </div>
+  <script type="application/json" id="data">{{data}}</script>
+  <script type="module" src="{{root}}main.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://acrazymaninformatic-art.github.io/onda-releases/sitemap.xml

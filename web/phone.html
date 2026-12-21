@@ -1,0 +1,28 @@
+<div class="phone" role="group" aria-label="{{phoneLabel}}">
+          <div class="screen">
+            <div class="home">
+              <div class="top"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25"/><path d="M18 32C22.700 24.500 27.300 24.500 32 32S41.300 39.500 46 32"/></svg><b>{{yourWave}}</b><span aria-hidden="true">{{@rings}}{{@gear}}</span></div>
+              <div class="djcard">
+                <div class="vinyl" aria-hidden="true"><img src="{{root}}img/covers/verano.svg" alt="" data-cover></div>
+                <p><b>{{dj}}</b><small>{{djText}}</small></p>
+                <button class="fillbtn" type="button" data-toggle>{{@play}}{{playMusic}}</button>
+              </div>
+              <p class="for">{{forYou}}</p>
+              <ul class="rows">
+              {{#rows}}
+              </ul>
+              <div class="mini"><button class="open" type="button" data-open title="{{openNow}}"><img src="{{root}}img/covers/verano.svg" alt="" data-cover width="40" height="40"><span><b data-title>Verano largo</b><small data-artist>Sal y Humo</small></span></button><button class="pp" type="button" data-toggle data-label aria-label="{{playWord}}">{{@play}}{{@pause}}</button><i class="prog" data-prog></i></div>
+              <div class="tabs" aria-hidden="true"><span class="on">{{@home}}{{tabHome}}</span><span>{{@search}}{{tabExplore}}</span><span>{{@live}}{{tabLive}}</span><span>{{@books}}{{tabLib}}</span></div>
+            </div>
+            <div class="now" inert>
+              <img class="aura" src="{{root}}img/covers/verano.svg" alt="" data-cover aria-hidden="true">
+              <button class="round" type="button" data-close aria-label="{{closeNow}}">{{@down}}</button>
+              <img class="big" src="{{root}}img/covers/verano.svg" alt="" data-cover>
+              <div class="name"><p><b data-title>Verano largo</b><small data-artist>Sal y Humo</small></p>{{@heart}}</div>
+              <div class="track"><i data-prog></i></div>
+              <div class="times"><span data-now>0:00</span><span data-left>-1:18</span></div>
+              <div class="keys"><button type="button" data-skip="-1" aria-label="{{prev}}">{{@prev}}</button><button class="play" type="button" data-toggle data-label aria-label="{{playWord}}">{{@play}}{{@pause}}</button><button type="button" data-skip="1" aria-label="{{next}}">{{@next}}</button></div>
+              <div class="foot"><a href="#letras">{{@mic}}{{lyricsWord}}</a><a href="#una">{{@lyrics}}{{queueWord}}</a></div>
+            </div>
+          </div>
+        </div>
