@@ -3,154 +3,221 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Onda: toda tu música, sin anuncios</title>
-  <meta name="description" content="Onda es un reproductor de música gratis y sin anuncios para Android y Windows: YouTube Music, radio, pódcasts y tus archivos en la misma cola.">
-  <meta name="theme-color" content="#0b0d10">
+  <title>Onda: música sin anuncios en tu móvil y en tu PC</title>
+  <meta name="description" content="Onda es un reproductor de música gratis y sin anuncios para Android y Windows: millones de canciones, radio, pódcasts y tus archivos en la misma cola.">
+  <meta name="theme-color" content="#3b0917">
   <meta name="color-scheme" content="dark">
-  <link rel="icon" href="img/mark.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="img/icon-180.png">
-  <meta property="og:title" content="Onda: toda tu música, sin anuncios">
-  <meta property="og:description" content="YouTube Music, radio, pódcasts y tus archivos en una sola app. Para Android y Windows.">
+  <link rel="icon" href="./img/mark-small.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./img/icon-180.png">
+  <meta property="og:title" content="Onda: música sin anuncios en tu móvil y en tu PC">
+  <meta property="og:description" content="Millones de canciones, radio, pódcasts y tus archivos en una sola app. Para Android y Windows.">
   <meta property="og:image" content="https://acrazymaninformatic-art.github.io/onda-releases/img/og.jpg">
-  <link rel="preload" href="fonts/anybody-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <meta property="og:url" content="https://acrazymaninformatic-art.github.io/onda-releases/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://acrazymaninformatic-art.github.io/onda-releases/">
+  <link rel="preload" href="./fonts/google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" crossorigin src="./assets/index-CDT-CNsu.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/figures-D2Lae4oa.js">
+  <link rel="stylesheet" crossorigin href="./assets/style-C6kVWhbV.css">
 </head>
 <body>
-  <a class="skip" href="#cola" data-t="skip">Saltar al contenido</a>
+  <a class="skip" href="#tocar" data-t="skip">Saltar al contenido</a>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <canvas id="taller" aria-hidden="true"></canvas>
 
-  <header class="bar">
-    <a class="brand" href="#top"><svg width="26" height="26" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="32" r="25"/><path d="M18 32C22.7 24.5 27.3 24.5 32 32S41.3 39.5 46 32"/></svg>Onda</a>
+  <header class="top">
+    <a class="brand" href="#inicio" aria-label="Onda"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"></svg><span aria-hidden="true"><i>O</i><i>n</i><i>d</i><i>a</i></span></a>
     <nav aria-label="Secciones" data-t-label="nav">
-      <a href="#mezcla" data-t="navMix">La mezcla</a>
-      <a href="#movil" data-t="navPhone">En el móvil</a>
-      <a href="#color" data-t="navColor">Tu color</a>
+      <a href="#tocar" data-t="navPlay">Tócala</a>
+      <a href="#dj" data-t="navDj">El DJ</a>
+      <a href="#pasar" data-t="navPass">Del móvil al PC</a>
+      <a href="#juntos" data-t="navRoom">Juntos</a>
+      <a href="#todo" data-t="navAll">Todo lo que hace</a>
+      <a href="./playlists.html" data-t="navLists">Tus playlists</a>
     </nav>
     <button class="lang" type="button" lang="en">English</button>
-    <a class="btn small" href="#descargar" data-t="get">Descargar</a>
+    <div class="dock">
+      <button class="sound" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="p-play" d="M5.5 3.2v13.6L16.5 10z"/><path class="p-stop" d="M4.5 4h4v12h-4zM11.5 4h4v12h-4z"/></svg><span data-t="play">Poner música</span></button>
+      <a class="btn small" href="#descargar"><span data-t="get">Descargar</span></a>
+    </div>
   </header>
 
-  <main id="top">
-    <section class="story" aria-label="Onda">
-      <div class="stage">
-        <canvas aria-hidden="true"></canvas>
-        <div class="loading" aria-hidden="true"></div>
-        <div class="chapter" data-from="0" data-to="0.085" data-first>
-          <h1 data-t="h1">Toca una canción y ya está sonando.</h1>
-          <p data-t="sub">Música sin anuncios ni suscripción, en tu móvil y en tu PC. Tus playlists van contigo.</p>
+  <main>
+    <section class="shot hero" id="inicio" data-shot="hero">
+      <div class="in">
+        <div class="copy">
+          <h1 data-t="h1">Toca. Ya está sonando.</h1>
+          <p class="lead" data-t="sub">Música sin anuncios ni suscripción, en tu móvil y en tu PC. Tus playlists van contigo.</p>
           <div class="actions">
-            <a class="btn" data-dl="apk" href="https://github.com/acrazymaninformatic-art/onda-releases/releases" data-t="getApk">Descargar para Android</a>
-            <a class="btn glass" data-dl="win" href="https://github.com/acrazymaninformatic-art/onda-releases/releases/latest" data-t="getWin">Descargar para Windows</a>
+            <a class="btn" data-dl="apk" href="https://github.com/acrazymaninformatic-art/onda-releases/releases"><span data-t="getApk">Descargar para Android</span></a>
+            <a class="btn line" data-dl="win" href="https://github.com/acrazymaninformatic-art/onda-releases/releases/latest"><span data-t="getWin">Descargar para Windows</span></a>
           </div>
-          <p class="hint" aria-hidden="true" data-t="hint">Desliza</p>
         </div>
-        <div class="chapter" data-from="0.24" data-to="0.4" id="cola">
-          <h2 data-t="qTitle">Una sola onda para todo lo que escuchas</h2>
-          <p data-t="qText">Canciones, la radio de tu ciudad, pódcasts y tus propios archivos, en la misma cola.</p>
+        <button class="pad" type="button" data-pad="song"><span class="cue" data-t="cue">Toca la plancha</span></button>
+      </div>
+    </section>
+
+    <section class="shot nada" id="anuncios" data-shot="nada">
+      <div class="in">
+        <h2 data-t="nTitle">Una canción, y luego otra</h2>
+        <div class="tape" aria-hidden="true">
+          <svg preserveAspectRatio="none"><path/></svg>
+          <b data-t="nOne">Tu canción</b><s data-t="nAd">Anuncio 0:30</s><b data-t="nTwo">La siguiente</b><s data-t="nAd2">Hazte prémium</s><b data-t="nThree">La que te gusta</b>
         </div>
-        <div class="chapter" data-from="0.48" data-to="0.66" id="movil">
-          <h2 data-t="pTitle">Hecha de nuevo para el móvil</h2>
-          <p data-t="pText">Cristal, gestos que siguen a tu dedo y todo al alcance del pulgar. Sigue sonando con la pantalla apagada, y tu biblioteca se guarda en tu propio Google Drive.</p>
+        <p data-t="nText">Ni anuncios, ni suscripción, ni cuenta obligatoria. En Onda, entre dos canciones solo hay música.</p>
+      </div>
+    </section>
+
+    <section class="shot" id="tocar" data-shot="tocar">
+      <div class="in">
+        <div class="copy">
+          <h2 data-t="kTitle">Cada nota tiene su dibujo</h2>
+          <p data-t="kText">Esto es sal sobre una plancha de acero. Cuando suena una nota, la sal salta de donde el metal vibra y se queda donde está quieto. Cuanto más aguda, más se complica el dibujo.</p>
+          <div class="keys" role="group" aria-label="Notas" data-t-label="keys"></div>
+          <p class="note" data-t="kNote">El símbolo de Onda es la figura de un re.</p>
         </div>
-        <div class="chapter" data-from="0.72" data-to="1.01" id="color">
-          <h2 data-t="cTitle">Ponle tu color</h2>
-          <p data-t="cText">Los botones de la app son del color que tú digas.</p>
-          <p class="tone" aria-hidden="true"><i></i><span></span></p>
+        <div class="pad drag" data-pad="notes" aria-hidden="true"><span class="cue" data-t="cueDrag">Arrastra por la plancha</span></div>
+      </div>
+    </section>
+
+    <section class="shot right" id="mezcla" data-shot="mezcla">
+      <div class="in">
+        <div class="copy">
+          <h2 data-t="mTitle">Una se va, la otra llega</h2>
+          <p data-t="mText">El DJ de Onda mide el ritmo y la tonalidad de las dos canciones y decide dónde se cruzan. Mueve el mando y haz tú la mezcla.</p>
+          <div class="fader">
+            <input type="range" min="0" max="100" value="0" aria-label="Pasar de una canción a la otra" data-t-label="mLabel">
+            <div class="ends" aria-hidden="true"><span data-t="mOut">La que termina</span><span data-t="mIn">La que entra</span></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="scenes">
-      <div class="scene">
-        <video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="media/braid"></video>
-        <div>
-          <h2 data-t="bTitle">Una se va, la otra llega</h2>
-          <p data-t="bText">Al final de cada canción, la siguiente se trenza con ella. Sin silencios, sin saltos de volumen.</p>
+    <section class="shot" id="dj" data-shot="dj">
+      <div class="in">
+        <div class="copy">
+          <h2 data-t="dTitle">Un DJ que te habla</h2>
+          <p data-t="dText">Una radio sin fin hecha con lo que escuchas. Presenta las canciones con su voz, aprende de cada una que saltas y mueve la sal del tambor al ritmo de lo que suena.</p>
+          <button class="btn line" type="button" data-say="play"><span data-t="dPlay">Ponle música</span></button>
         </div>
       </div>
-      <div class="scene flip">
-        <video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="media/together"></video>
-        <div>
+    </section>
+
+    <section class="shot right" id="ajustes" data-shot="ajustes">
+      <div class="in">
+        <div class="copy">
+          <h2 data-t="cTitle">Los ajustes se tocan</h2>
+          <p data-t="cText">Nada de listas. El ecualizador son diez mandos que se arrastran, la luz es una lámpara y tus cascos están encima de la mesa. Toca una pieza: es la misma que hay en la app.</p>
+          <button class="btn line back" type="button" hidden><span data-t="cBack">Volver a la mesa</span></button>
+        </div>
+        <div class="pad table" data-pad="table" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="shot" id="movil" data-shot="movil">
+      <div class="in">
+        <div class="copy">
+          <h2 data-t="vTitle">Cristal, sal y burdeos</h2>
+          <p data-t="vText">La portada flota sobre un campo de sal que dibuja lo que suena. Los mandos son una gota de cristal que dobla lo que tiene detrás y brilla según inclinas el móvil.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="shot right" id="parada" data-shot="parada">
+      <div class="in">
+        <div class="copy">
+          <h2 data-t="sTitle">Apaga la pantalla. Sigue sonando.</h2>
+          <p data-t="sText">Con el móvil bloqueado, desde el widget o desde los ajustes rápidos: la música no se para.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="shot" id="pc" data-shot="pc">
+      <div class="in">
+        <div class="copy">
+          <h2 data-t="wTitle">En el ordenador, a lo grande</h2>
+          <p data-t="wText">Una app nativa para Windows, hecha en Rust. Se abre en un instante, ocupa poca memoria y tu biblioteca es la misma que en el móvil.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="shot over" id="pasar" data-shot="pasar">
+      <div class="in">
+        <div class="copy">
+          <h2 data-t="xTitle">Sigue en el PC por el mismo segundo</h2>
+          <p data-t="xText">Llegas a casa con una canción a medias y tocas «Pasar al ordenador». Cada anillo del disco es un trozo de tu cola que ya ha llegado. Va por tu Wi-Fi, cifrado y sin cuenta, y también vuelve al móvil.</p>
+          <div class="go"><button class="btn" type="button" data-say="pass"><span data-t="xGo">Pasar al ordenador</span></button><output aria-live="polite"></output></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shot" id="juntos" data-shot="juntos">
+      <div class="in">
+        <div class="copy">
           <h2 data-t="tTitle">Escuchad lo mismo, a la vez</h2>
-          <p data-t="tText">Crea una sala, pasa el código y todos oyen la misma canción en el mismo segundo, cada uno en su móvil. Quien entra pide paso y tú decides.</p>
-        </div>
-      </div>
-      <div class="scene">
-        <video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="media/play"></video>
-        <div>
-          <h2 data-t="sTitle">Nunca se para</h2>
-          <p data-t="sText">Con la pantalla apagada, desde el widget o con el móvil bloqueado: la música sigue sonando.</p>
+          <p data-t="tText">Crea una sala, pasa el código y todos oyen la misma canción en el mismo segundo. Esta cara escucha con vosotros: tócale un gesto y lo hace delante de toda la sala.</p>
+          <div class="faces" role="group" aria-label="Gestos" data-t-label="faces"></div>
         </div>
       </div>
     </section>
 
-    <section class="mix" id="mezcla">
-      <h2 data-t="mTitle">El DJ mezcla por ti</h2>
-      <p data-t="mText">Onda mide el ritmo y la tonalidad de las dos canciones y decide dónde se cruzan. Arrastra y haz tú la mezcla.</p>
-      <div class="deck">
-        <canvas aria-hidden="true"></canvas>
-        <input type="range" min="0" max="100" value="38" aria-label="Pasar de una canción a la otra" data-t-label="mLabel">
-      </div>
-      <div class="ends" aria-hidden="true"><span data-t="mOut">La que termina</span><span data-t="mIn">La que entra</span></div>
-    </section>
-
-    <section class="more">
-      <h2 data-t="fTitle">Y además</h2>
-      <div class="groups">
-        <div class="group">
-          <h3 data-t="listen">Para escuchar</h3>
-          <dl>
-            <div><dt data-t="listen0">Letras que siguen la canción</dt><dd data-t="listen0d">Línea a línea, y traducidas a tu idioma si quieres.</dd></div>
-            <div><dt data-t="listen1">Mezcla entre canciones</dt><dd data-t="listen1d">Un fundido a tu medida; el DJ cuadra el ritmo de las dos.</dd></div>
-            <div><dt data-t="listen2">Ecualizador y volumen igualado</dt><dd data-t="listen2d">Todas suenan al mismo nivel, sin sustos al cambiar.</dd></div>
-            <div><dt data-t="listen3">Velocidad y temporizador</dt><dd data-t="listen3d">Pódcasts más rápidos y música que se apaga cuando te duermes.</dd></div>
-          </dl>
-        </div>
-        <div class="group">
-          <h3 data-t="discover">Para descubrir</h3>
-          <dl>
-            <div><dt data-t="discover0">El DJ, con voz</dt><dd data-t="discover0d">Emisoras sin fin: Flow, Descubrir y Recuerdos. Tú eliges cuánto de lo nuevo.</dd></div>
-            <div><dt data-t="discover1">Tu mix del día</dt><dd data-t="discover1d">Una lista nueva cada mañana, hecha con lo que escuchas.</dd></div>
-            <div><dt data-t="discover2">Géneros y momentos</dt><dd data-t="discover2d">Reguetón, chill, entrenar, enfoque… para cada rato.</dd></div>
-            <div><dt data-t="discover3">Radio y pódcasts</dt><dd data-t="discover3d">Miles de emisoras en directo de todo el mundo, y tus pódcasts.</dd></div>
-          </dl>
-        </div>
-        <div class="group">
-          <h3 data-t="yours">Siempre contigo</h3>
-          <dl>
-            <div><dt data-t="yours0">Widget y controles rápidos</dt><dd data-t="yours0d">En la pantalla de inicio, en los ajustes rápidos y con el móvil bloqueado.</dd></div>
-            <div><dt data-t="yours1">Escuchar juntos</dt><dd data-t="yours1d">Una sala con amigos: todos oyen lo mismo a la vez.</dd></div>
-            <div><dt data-t="yours2">Trae tus playlists</dt><dd data-t="yours2d">Impórtalas de Spotify o de YouTube Music.</dd></div>
-            <div><dt data-t="yours3">Tus archivos</dt><dd data-t="yours3d">La música que guardas en el móvil, también sin conexión.</dd></div>
-            <div><dt data-t="yours4">Tus estadísticas y tu año</dt><dd data-t="yours4d">Minutos, artistas y rachas, listos para compartir.</dd></div>
-            <div><dt data-t="yours5">En el móvil y en el PC</dt><dd data-t="yours5d">Tu biblioteca, igual en los dos, guardada en tu Google Drive.</dd></div>
-          </dl>
+    <section class="shot right" id="huella" data-shot="huella">
+      <div class="in">
+        <div class="copy">
+          <h2 data-t="pTitle">Tu música deja huella</h2>
+          <p data-t="pText">Onda dibuja una figura con lo que escuchas. No hay dos iguales, cambia contigo y es tu cara en las salas. Dentro están tus eras, tus insignias y el buzón donde tus amigos te dejan canciones.</p>
         </div>
       </div>
     </section>
 
-    <section class="get" id="descargar">
-      <h2 data-t="gTitle">Dale al play</h2>
-      <div class="two">
-        <div>
-          <a class="btn big" data-dl="apk" href="https://github.com/acrazymaninformatic-art/onda-releases/releases" data-t="getApk">Descargar para Android</a>
-          <p class="meta" data-meta="apk" data-t="needApk">Android 8 o superior</p>
-          <p data-t="helpApk">Abre el archivo en el móvil y permite instalar apps desde tu navegador. Las siguientes versiones te llegan dentro de Onda.</p>
+    <section class="shot right deep" id="anio" data-shot="anio">
+      <div class="in">
+        <div class="copy">
+          <h2 data-t="yTitle">Tu año se graba en un disco</h2>
+          <p data-t="yText">Cada día que escuchas deja su surco, más claro cuanta más música. El 1 de diciembre se abre y te cuenta el año entero.</p>
+          <p class="cut"><b></b> <span data-t="yCut">grabado</span></p>
         </div>
-        <div>
-          <a class="btn big glass" data-dl="win" href="https://github.com/acrazymaninformatic-art/onda-releases/releases/latest" data-t="getWin">Descargar para Windows</a>
-          <p class="meta" data-meta="win" data-t="needWin">Windows 10 y 11</p>
-          <p data-t="helpWin">Si Windows dice que no conoce la app, pulsa «Más información» y luego «Ejecutar de todas formas».</p>
+      </div>
+    </section>
+
+    <section class="shot all" id="todo" data-shot="todo">
+      <div class="in">
+        <h2 data-t="fTitle">Todo lo que hace</h2>
+        <ul class="list"></ul>
+      </div>
+    </section>
+
+    <section class="shot get" id="descargar" data-shot="descargar">
+      <div class="in">
+        <h2 data-t="gTitle">Dale al play</h2>
+        <div class="two">
+          <div>
+            <a class="btn big" data-dl="apk" href="https://github.com/acrazymaninformatic-art/onda-releases/releases"><span data-t="getApk">Descargar para Android</span></a>
+            <p class="meta" data-meta="apk">Android 8 o superior</p>
+            <p data-t="helpApk">Abre el archivo en el móvil y permite instalar apps desde tu navegador. Las siguientes versiones te llegan dentro de Onda.</p>
+          </div>
+          <div>
+            <a class="btn big line" data-dl="win" href="https://github.com/acrazymaninformatic-art/onda-releases/releases/latest"><span data-t="getWin">Descargar para Windows</span></a>
+            <p class="meta" data-meta="win">Windows 10 y 11</p>
+            <p data-t="helpWin">Si Windows dice que no conoce la app, pulsa «Más información» y luego «Ejecutar de todas formas».</p>
+          </div>
+          <p class="join"><span data-t="joinText">¿Dudas, ideas o algún fallo? Estamos en Discord.</span> <a href="https://discord.gg/HEzCpYe8wA" target="_blank" rel="noopener" data-t="join">Únete al Discord</a></p>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <span data-t="legal">Onda no está afiliada a YouTube, Google ni Spotify.</span>
-    <a href="privacy.html" data-t="privacy">Privacidad</a>
-    <a href="https://github.com/acrazymaninformatic-art/onda-releases/releases" data-t="all">Todas las versiones</a>
+  <button class="btn move" type="button" hidden><span data-t="move">Ver con animaciones</span></button>
+  <footer data-shot="fin">
+    <p class="giant" aria-hidden="true"><i>O</i><i>n</i><i>d</i><i>a</i></p>
+    <div class="foot">
+      <span data-t="legal">Onda no está afiliada a YouTube, Google ni Spotify.</span>
+      <a href="./playlists.html" data-t="lists">Descarga tus playlists de Spotify</a>
+      <a href="https://discord.gg/HEzCpYe8wA" target="_blank" rel="noopener">Discord</a>
+      <a href="./privacy.html" data-t="privacy">Privacidad</a>
+      <a href="https://github.com/acrazymaninformatic-art/onda-releases/releases" data-t="all">Todas las versiones</a>
+    </div>
   </footer>
-  <script src="main.js"></script>
 </body>
 </html>

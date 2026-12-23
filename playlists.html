@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Descarga tus playlists de Spotify: Onda</title>
+  <meta name="description" content="Saca tus playlists de Spotify a un archivo CSV que abre cualquier app. Gratis, sin iniciar sesión y sin instalar nada.">
+  <meta name="theme-color" content="#3b0917">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="./img/mark-small.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./img/icon-180.png">
+  <meta property="og:title" content="Descarga tus playlists de Spotify">
+  <meta property="og:description" content="A un archivo que abre cualquier app. Gratis y sin iniciar sesión.">
+  <meta property="og:image" content="https://acrazymaninformatic-art.github.io/onda-releases/img/og.jpg">
+  <meta property="og:url" content="https://acrazymaninformatic-art.github.io/onda-releases/playlists.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://acrazymaninformatic-art.github.io/onda-releases/playlists.html">
+  <link rel="preload" href="./fonts/google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" crossorigin src="./assets/playlists-CQPx-lyb.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/figures-D2Lae4oa.js">
+  <link rel="stylesheet" crossorigin href="./assets/playlists-BsSlvRc9.css">
+  <link rel="stylesheet" crossorigin href="./assets/style-C6kVWhbV.css">
+</head>
+<body class="lists">
+  <a class="skip" href="#sacar" data-t="skip">Saltar al contenido</a>
+  <header class="top solid">
+    <a class="brand" href="./index.html" aria-label="Onda"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"></svg><span aria-hidden="true"><i>O</i><i>n</i><i>d</i><i>a</i></span></a>
+    <button class="lang" type="button" lang="en">English</button>
+    <a class="btn small" href="./index.html#descargar"><span data-t="get">Descargar Onda</span></a>
+  </header>
+
+  <main id="sacar">
+    <section class="bring">
+      <div class="words">
+        <h1 data-t="h1">Llévate tus playlists</h1>
+        <p class="lead" data-t="lead">De Spotify a un archivo que abre cualquier app. Gratis y sin iniciar sesión.</p>
+        <form class="ask" novalidate>
+          <label class="sr" for="what" data-t="label">Enlace de Spotify</label>
+          <input id="what" name="what" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="Pega el enlace de una playlist" data-t-hint="hint">
+          <button class="btn" type="submit"><span data-t="go">Sacarla</span></button>
+        </form>
+        <p class="heard" role="status" aria-live="polite"></p>
+      </div>
+      <div class="plate" aria-hidden="true"><canvas></canvas></div>
+    </section>
+
+    <section class="mine" hidden>
+      <div class="bar">
+        <h2 data-t="mine">Tus playlists</h2>
+        <button class="btn" id="save" type="button"><span></span></button>
+        <button class="plain" id="clear" type="button" data-t="clear">Empezar de nuevo</button>
+      </div>
+      <ul class="plates"></ul>
+      <p class="note" data-t="csv">Cada playlist es un CSV con la canción, el artista, el álbum si se sabe y la duración. En Onda: Biblioteca, Importar.</p>
+    </section>
+
+    <section class="ways">
+      <article>
+        <h3 data-t="w1">Una playlist pública</h3>
+        <p data-t="w1t">En Spotify, pulsa los tres puntos, «Compartir» y «Copiar enlace». Llega hasta la canción 100.</p>
+      </article>
+      <article>
+        <h3 data-t="w2">Una larga o privada</h3>
+        <p data-t="w2t">Ábrela en Spotify para ordenador, baja hasta el final, selecciona todas las canciones, cópialas y pégalas arriba.</p>
+        <p class="kbd" aria-hidden="true"><kbd>Ctrl</kbd><kbd>A</kbd><i></i><kbd>Ctrl</kbd><kbd>C</kbd><i></i><kbd>Ctrl</kbd><kbd>V</kbd></p>
+      </article>
+      <article>
+        <h3 data-t="w3">Todas de golpe</h3>
+        <p data-t="w3t">Pide tus «datos de la cuenta» a Spotify. En unos días te manda un ZIP con todas tus playlists y tus me gusta. Suéltalo en esta página: se abre aquí mismo y no sale de tu navegador.</p>
+        <p class="does"><a class="btn line" href="https://www.spotify.com/account/privacy/" target="_blank" rel="noopener"><span data-t="ask">Pedir mis datos</span></a>
+        <label class="btn"><span data-t="zip">Abrir el ZIP</span><input type="file" class="sr" accept=".zip,.json,.csv" multiple></label></p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="foot small-foot">
+    <span data-t="legal">Onda no está afiliada a Spotify.</span>
+    <a href="./privacy.html" data-t="privacy">Privacidad</a>
+    <a href="./index.html" data-t="home">Qué es Onda</a>
+  </footer>
+  <div class="over" aria-hidden="true"><span data-t="drop">Suéltalo</span></div>
+</body>
+</html>
