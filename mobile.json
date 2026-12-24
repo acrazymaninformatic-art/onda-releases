@@ -1,13 +1,13 @@
 {
-  "version": "3.0.0",
-  "number": "3.0.0",
-  "build": 26,
-  "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v3.0.0/onda-3.0.0.apk",
+  "version": "3.0.1",
+  "number": "3.0.1",
+  "build": 27,
+  "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v3.0.1/onda-3.0.1.apk",
   "apkSig": {
-    "version": "3.0.0",
-    "build": 26,
-    "sha256": "392ea8cb12353c96866c3d74d70ed7c68b6f0a30f6054c52130b19c24fb21d74",
-    "sig": "MEQCIF+CBD+mg0HTYZYfuUGMYd9a2tRiXxOFD4DyywBlGAHyAiAKHiIRk81PPkrJvwkmeE4VMKvUHWpuxrjGrAh+otGXhw=="
+    "version": "3.0.1",
+    "build": 27,
+    "sha256": "98d23e069447e8bf8f6066faa4616dd8ec63436c2a19b1e4e7b116de7034402e",
+    "sig": "MEUCIBx3Lby7t/9Jc5ufWcLlDig2zvULWmpV6ZMEBYduQBDBAiEAxw9jOA6+F0fcaNU5pkuYzSV7v2WnuWbQj/riypLK8N0="
   },
   "web": {
     "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v2.0.8/onda-web-2.0.8.zip",
@@ -16,5 +16,5 @@
     "sha256": "e29f4b037eba1f40d58248b78daf82d4732f4d90fd8210ddb75ea2cd483fcb92",
     "sig": "MEUCICvAP8sO/lpcZdmeWschpkLgGOLNAIwtMZAuvOj7ZxgSAiEA0OvPFVgmSJwj6z9A1U5HF/RZeae8c+Gk3+Tymc+qNcg="
   },
-  "notes": "- Onda 3.0: la app entera es nueva, más rápida y ligera. Tu música, tus playlists y tus ajustes pasan solos.\n- Pasar la canción: del móvil al PC, o al revés, y sigue en el mismo segundo.\n- Escuchar juntos con una cara 3D que hace vuestros gestos.\n- Tu perfil, con una huella dibujada con lo que escuchas.\n- Ajustes y bienvenida en 3D: tocas la pieza y la cambias.\n- Tu DJ, los iconos y el cristal, nuevos.\n- Trae tus playlists de Spotify pegando el enlace.\n- Reconoce tus auriculares y te ofrece el sonido a su medida.\n- Arreglado: canciones que no sonaban con datos móviles y el fundido entre canciones."
+  "notes": "- Pon Onda en cualquier tele de tu Wi-Fi, con o sin Chromecast: la portada, la letra en grande y todo moviéndose con la canción.\n- Las notificaciones llegan aunque la app esté cerrada o restringida: versiones, tu mix, tus resúmenes, episodios nuevos y tu buzón.\n- Las mismas letras y el mismo tamaño en todos los móviles.\n- La letra de las canciones, con casi el doble de sitio.\n- Al quitar Onda de las apps recientes, se cierra del todo.\n- La sal de Inicio se mueve más suave.\n- Arreglado: cierres inesperados al abrir la canción y las piezas 3D.\n- Fuera la traducción de letras."
 }
