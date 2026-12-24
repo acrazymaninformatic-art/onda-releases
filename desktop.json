@@ -1,12 +1,12 @@
 {
-  "version": "3.0.0",
-  "notes": "- Onda 3.0: la app entera es nueva, más rápida y ligera. Tu música, tus playlists y tus ajustes pasan solos.\n- Pasar la canción: del PC al móvil, o al revés, y sigue en el mismo segundo.\n- Escuchar juntos con una cara 3D que hace vuestros gestos.\n- Tu perfil, con una huella dibujada con lo que escuchas.\n- Ajustes y bienvenida en 3D: tocas la pieza y la cambias.\n- Tu DJ, los iconos y el cristal, nuevos.\n- Trae tus playlists de Spotify pegando el enlace.\n- Reconoce tus auriculares y te ofrece el sonido a su medida.\n- Ocupa unas diez veces menos: el instalador pasa de 148 MB a 16 MB.",
-  "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/v3.0.0/Onda-Setup-3.0.0.exe",
+  "version": "3.0.1",
+  "notes": "- Pon Onda en cualquier tele de tu Wi-Fi, con o sin Chromecast: la portada, la letra en grande y todo moviéndose con la canción.\n- Fuera la traducción de letras.",
+  "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/v3.0.1/Onda-Setup-3.0.1.exe",
   "sig": {
     "kind": "desktop",
-    "version": "3.0.0",
+    "version": "3.0.1",
     "build": 0,
-    "sha256": "9671122145b7491b2ed4afbad9bb2b33aa6f1d7535220acccff1721c5d0d6c4a",
-    "sig": "MEUCICV8C2jAl9NQsYPLipI1IONiVK8McTbng1wgJPmetOIqAiEAnLyZl8jTrqu0P1Fgztp2k1nICZVV9+qKtSh5OkAflMM="
+    "sha256": "23db0146feaf25f482cf40014a00dac13741f6c6cddd137c7531cc0f4daf59bc",
+    "sig": "MEUCIQCAskUUCnOoxJcVy5OM91buWaDOk15mfUs8ZuhQgVqMUAIgMNHwwFzkqU7ksYL4d7+cDtxKNSKZcCX0DLtNXzbVVM8="
   }
 }
