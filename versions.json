@@ -1,13 +1,13 @@
 {
   "windows": {
-    "version": "3.0.0",
-    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/v3.0.0/Onda-Setup-3.0.0.exe",
-    "size": 15821775,
-    "published": "2026-12-23T21:55:57Z"
+    "version": "3.0.1",
+    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/v3.0.1/Onda-Setup-3.0.1.exe",
+    "size": 16139695,
+    "published": "2026-12-24T09:04:43Z"
   },
   "android": {
-    "version": "3.0.0",
-    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v3.0.0/onda-3.0.0.apk",
-    "size": 29307051
+    "version": "3.0.1",
+    "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v3.0.1/onda-3.0.1.apk",
+    "size": 34574538
   }
 }
