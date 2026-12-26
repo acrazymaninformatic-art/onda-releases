@@ -1,13 +1,13 @@
 {
-  "version": "3.1.1",
-  "notes": "- Consume mucho menos: solo se dibuja lo que cambia, y parada no gasta nada.\n- Lo que cambias en un aparato aparece al momento en los demás: me gusta, playlists, ajustes de sonido y del DJ y por dónde ibas en cada pódcast.\n- Para empezar a usar Onda hace falta entrar con Google. Si ya la tenías, sigues como estabas.\n- Conecta tu Discord si quieres: lo que ganes en nuestro servidor sale en la app. Es opcional.\n- Las 20 primeras personas que traigan a 5 amigos tienen su tarjeta de Contributor, con su número, para siempre.\n- La isla ya no lleva el marco cuadrado de Windows alrededor.",
-  "english": "- It uses far less: only what changes is drawn, and it uses nothing while idle.\n- What you change on one device shows up on the others right away: likes, playlists, sound and DJ settings and where you were in each podcast.\n- You need to sign in with Google to start using Onda. If you already had it, you carry on as you were.\n- Connect your Discord if you like: what you win on our server shows up in the app. It’s optional.\n- The first 20 people to bring 5 friends get their Contributor card, with their number, for good.\n- The island no longer has Windows’ square frame around it.",
-  "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/v3.1.1/Onda-Setup-3.1.1.exe",
+  "version": "3.1.2",
+  "notes": "- ¿Una canción sin letra? Búscala en proveedores gratuitos desde la propia pantalla. Solo sale sincronizada si va de verdad con la canción.\n- «Escuchando Onda» en tu perfil de Discord: la canción, la portada y por dónde va. Se elige en Ajustes, en tu cuenta.\n- Si tienes Discord, ahora puedes conectarlo en los primeros pasos. Es opcional.\n- El DJ habla en tu idioma aunque Windows no tenga una voz para él.\n- Los botones del reproductor ya no tapan la letra.\n- Sin cuenta de Google no se entra ni sin conexión, y la actualización salta también en los primeros pasos.",
+  "english": "- A song with no lyrics? Search free providers from the same screen. They only show as synced if they really go with the song.\n- “Listening to Onda” on your Discord profile: the song, its cover and how far along it is. Choose it in Settings, in your account.\n- If you’re on Discord, you can now connect it in the first steps. It’s optional.\n- The DJ talks in your language even if Windows has no voice for it.\n- The player’s buttons no longer cover the lyrics.\n- Onda needs your Google account to open, even offline, and updates show up in the first steps too.",
+  "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/v3.1.2/Onda-Setup-3.1.2.exe",
   "sig": {
     "kind": "desktop",
-    "version": "3.1.1",
+    "version": "3.1.2",
     "build": 0,
-    "sha256": "2f95f63ceb99994673fcee002e2b15a7a61ec99b998059393d5c92c6de8a81bf",
-    "sig": "MEQCIHgdTPPEGNVmtI0/Qng2swEHvUIDLJAobukB8u3k7jtBAiBwQrCYrYh29pYt/M9PWiFYgYtTCvuAqW//otAcMO51+Q=="
+    "sha256": "2092b9479554e2b241dfe35d398c5bbc2321b377d3eba86684e0855e8280dcdf",
+    "sig": "MEQCIAc6jlfWeZo7XkNUWGTuMio0c/HM39o5mEl+90DTpXQiAiAB8bTD2OICW2lSXqAv7suDolT0L79FL3Yly9oWE0kOUQ=="
   }
 }
