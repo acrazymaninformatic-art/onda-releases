@@ -1,13 +1,13 @@
 {
-  "version": "3.1.1",
-  "number": "3.1.1",
-  "build": 29,
-  "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v3.1.1/onda-3.1.1.apk",
+  "version": "3.1.2",
+  "number": "3.1.2",
+  "build": 30,
+  "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v3.1.2/onda-3.1.2.apk",
   "apkSig": {
-    "version": "3.1.1",
-    "build": 29,
-    "sha256": "6be467c4e9ffb6df39bef5ab20d1873e52b2b1c90d550ae14a9e3f8d9e62e8ca",
-    "sig": "MEUCIES0CJeeA0bmSgLpGe+YOiGYh7cCCSYlurk0nBXFXJpMAiEA7wwfrtMfUK5eHEZqbR4tYzaPbACdNiGcLLtTk5apSRk="
+    "version": "3.1.2",
+    "build": 30,
+    "sha256": "419fffdfea0ae7a55d2162ec67225f518935eeb2aae4d4ccfa1f4f2335c81618",
+    "sig": "MEUCICX6x9SbFrRiYy6i33ITHqP4WWJpPs1Ks6zjtwDCtMqgAiEA3fFdd4b/+Lz9MlYXUiAWMNP9pwhEniD0vn0nMzhdu7I="
   },
   "web": {
     "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v2.0.8/onda-web-2.0.8.zip",
@@ -16,6 +16,6 @@
     "sha256": "e29f4b037eba1f40d58248b78daf82d4732f4d90fd8210ddb75ea2cd483fcb92",
     "sig": "MEUCICvAP8sO/lpcZdmeWschpkLgGOLNAIwtMZAuvOj7ZxgSAiEA0OvPFVgmSJwj6z9A1U5HF/RZeae8c+Gk3+Tymc+qNcg="
   },
-  "notes": "- Lo que cambias en un aparato aparece al momento en los demás: me gusta, playlists, ajustes de sonido y por dónde ibas en cada pódcast.\n- Para empezar a usar Onda hace falta entrar con Google. Si ya la tenías, sigues como estabas.\n- Conecta tu Discord si quieres: lo que ganes en nuestro servidor sale en la app. Es opcional.\n- Las 20 primeras personas que traigan a 5 amigos tienen su tarjeta de Contributor, con su número, para siempre.\n- Ajustes queda despejado: el botón de reportar ya no tapa nada.\n- El icono de arriba para reportar un problema abre la misma pantalla que desde Ajustes.\n- Arreglado: Onda podía cerrarse en segundo plano justo después de actualizarse.\n- Arreglado: los cambios de ajustes hechos en el móvil no llegaban a los demás aparatos.",
-  "english": "- What you change on one device shows up on the others right away: likes, playlists, sound settings and where you were in each podcast.\n- You need to sign in with Google to start using Onda. If you already had it, you carry on as you were.\n- Connect your Discord if you like: what you win on our server shows up in the app. It’s optional.\n- The first 20 people to bring 5 friends get their Contributor card, with their number, for good.\n- Settings is clear again: the report button no longer covers anything.\n- The icon at the top to report a problem opens the same screen as from Settings.\n- Fixed: Onda could close in the background right after updating.\n- Fixed: settings changed on the phone didn’t reach the other devices."
+  "notes": "- ¿Una canción sin letra? Búscala en proveedores gratuitos desde la propia pantalla. Solo sale sincronizada si va de verdad con la canción.\n- El DJ habla en todos los móviles, tengan voz instalada o no, y en tu idioma.\n- Si tienes Discord, ahora puedes conectarlo en los primeros pasos. Es opcional.\n- Arreglado: la barra de abajo desaparecía al volver de una búsqueda en Explorar.\n- El botón de atrás te lleva a Inicio antes de salir de la app.\n- Sin cuenta de Google no se entra ni sin conexión, y la actualización salta también en los primeros pasos.",
+  "english": "- A song with no lyrics? Search free providers from the same screen. They only show as synced if they really go with the song.\n- The DJ talks on every phone, with a voice installed or not, and in your language.\n- If you’re on Discord, you can now connect it in the first steps. It’s optional.\n- Fixed: the bar at the bottom went missing when coming back from a search in Explore.\n- The back button takes you to Home before leaving the app.\n- Onda needs your Google account to open, even offline, and updates show up in the first steps too."
 }
