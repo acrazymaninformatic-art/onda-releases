@@ -1,13 +1,13 @@
 {
-  "version": "3.1.2",
-  "number": "3.1.2",
-  "build": 30,
-  "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v3.1.2/onda-3.1.2.apk",
+  "version": "3.1.3",
+  "number": "3.1.3",
+  "build": 31,
+  "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v3.1.3/onda-3.1.3.apk",
   "apkSig": {
-    "version": "3.1.2",
-    "build": 30,
-    "sha256": "419fffdfea0ae7a55d2162ec67225f518935eeb2aae4d4ccfa1f4f2335c81618",
-    "sig": "MEUCICX6x9SbFrRiYy6i33ITHqP4WWJpPs1Ks6zjtwDCtMqgAiEA3fFdd4b/+Lz9MlYXUiAWMNP9pwhEniD0vn0nMzhdu7I="
+    "version": "3.1.3",
+    "build": 31,
+    "sha256": "c6d26333b430241231ae32c6f8485ce809a068c42fb9739ea55709416684dc91",
+    "sig": "MEUCIAg04bKkKj1OCA7jUYiMn4XtAg8K6oFZ1No8dCsQQ3guAiEA8tOPgcS0J62J7Bfvek+lCN/GpBHFOUWmEFMm27z2hf0="
   },
   "web": {
     "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v2.0.8/onda-web-2.0.8.zip",
@@ -16,6 +16,6 @@
     "sha256": "e29f4b037eba1f40d58248b78daf82d4732f4d90fd8210ddb75ea2cd483fcb92",
     "sig": "MEUCICvAP8sO/lpcZdmeWschpkLgGOLNAIwtMZAuvOj7ZxgSAiEA0OvPFVgmSJwj6z9A1U5HF/RZeae8c+Gk3+Tymc+qNcg="
   },
-  "notes": "- ¿Una canción sin letra? Búscala en proveedores gratuitos desde la propia pantalla. Solo sale sincronizada si va de verdad con la canción.\n- El DJ habla en todos los móviles, tengan voz instalada o no, y en tu idioma.\n- Si tienes Discord, ahora puedes conectarlo en los primeros pasos. Es opcional.\n- Arreglado: la barra de abajo desaparecía al volver de una búsqueda en Explorar.\n- El botón de atrás te lleva a Inicio antes de salir de la app.\n- Sin cuenta de Google no se entra ni sin conexión, y la actualización salta también en los primeros pasos.",
-  "english": "- A song with no lyrics? Search free providers from the same screen. They only show as synced if they really go with the song.\n- The DJ talks on every phone, with a voice installed or not, and in your language.\n- If you’re on Discord, you can now connect it in the first steps. It’s optional.\n- Fixed: the bar at the bottom went missing when coming back from a search in Explore.\n- The back button takes you to Home before leaving the app.\n- Onda needs your Google account to open, even offline, and updates show up in the first steps too."
+  "notes": "- «Conseguir Onda» en tu perfil de Discord: quien lo vea puede abrir la canción o instalar Onda. Tú no ves los botones en el tuyo.\n- Discord tiene su propia pantalla en Ajustes: qué se ve, la portada, por dónde va y los botones.\n- «Escuchando Onda» llega al móvil: la canción que suena, en tu perfil de Discord.\n- La web de Onda estrena dirección: ondamusic.web.app.\n- Más de treinta fallos arreglados.",
+  "english": "- “Get Onda” on your Discord profile: whoever sees it can open the song or install Onda. You don’t see the buttons on your own.\n- Discord has its own page in Settings: what shows, the cover, how far along it is and the buttons.\n- “Listening to Onda” comes to the phone: the song that’s playing, on your Discord profile.\n- Onda’s website has a new address: ondamusic.web.app.\n- More than thirty bugs fixed."
 }
