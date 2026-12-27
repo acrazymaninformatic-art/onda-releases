@@ -1,13 +1,13 @@
 {
-  "version": "3.1.2",
-  "notes": "- ¿Una canción sin letra? Búscala en proveedores gratuitos desde la propia pantalla. Solo sale sincronizada si va de verdad con la canción.\n- «Escuchando Onda» en tu perfil de Discord: la canción, la portada y por dónde va. Se elige en Ajustes, en tu cuenta.\n- Si tienes Discord, ahora puedes conectarlo en los primeros pasos. Es opcional.\n- El DJ habla en tu idioma aunque Windows no tenga una voz para él.\n- Los botones del reproductor ya no tapan la letra.\n- Sin cuenta de Google no se entra ni sin conexión, y la actualización salta también en los primeros pasos.",
-  "english": "- A song with no lyrics? Search free providers from the same screen. They only show as synced if they really go with the song.\n- “Listening to Onda” on your Discord profile: the song, its cover and how far along it is. Choose it in Settings, in your account.\n- If you’re on Discord, you can now connect it in the first steps. It’s optional.\n- The DJ talks in your language even if Windows has no voice for it.\n- The player’s buttons no longer cover the lyrics.\n- Onda needs your Google account to open, even offline, and updates show up in the first steps too.",
-  "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/v3.1.2/Onda-Setup-3.1.2.exe",
+  "version": "3.1.3",
+  "notes": "- «Conseguir Onda» en tu perfil de Discord: quien lo vea puede abrir la canción o instalar Onda. Tú no ves los botones en el tuyo.\n- Discord tiene su propia pantalla en Ajustes: qué se ve, la portada, por dónde va y los botones.\n- La web de Onda estrena dirección: ondamusic.web.app.\n- Más de treinta fallos arreglados.",
+  "english": "- “Get Onda” on your Discord profile: whoever sees it can open the song or install Onda. You don’t see the buttons on your own.\n- Discord has its own page in Settings: what shows, the cover, how far along it is and the buttons.\n- Onda’s website has a new address: ondamusic.web.app.\n- More than thirty bugs fixed.",
+  "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/v3.1.3/Onda-Setup-3.1.3.exe",
   "sig": {
     "kind": "desktop",
-    "version": "3.1.2",
+    "version": "3.1.3",
     "build": 0,
-    "sha256": "2092b9479554e2b241dfe35d398c5bbc2321b377d3eba86684e0855e8280dcdf",
-    "sig": "MEQCIAc6jlfWeZo7XkNUWGTuMio0c/HM39o5mEl+90DTpXQiAiAB8bTD2OICW2lSXqAv7suDolT0L79FL3Yly9oWE0kOUQ=="
+    "sha256": "8e19f3b0c7f1d7280a44dc68f6e416e29772df497d5d974239b46ad7b64f7d40",
+    "sig": "MEUCIEtmOx0VTWJ9aSH0eFa3S1mDZtFbrt8DytDYAtdjHSR+AiEA0hAmp6LMwJHGxwgBcf8wKh8gmEYRtCDWZVRbV0oLx4U="
   }
 }
