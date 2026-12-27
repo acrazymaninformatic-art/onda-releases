@@ -19,10 +19,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://ondamusic.web.app/">
   <link rel="preload" href="https://acrazymaninformatic-art.github.io/onda-releases/fonts/google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
-  <script type="module" crossorigin src="https://acrazymaninformatic-art.github.io/onda-releases/assets/index-Bl__vyxN.js"></script>
+  <script type="module" crossorigin src="https://acrazymaninformatic-art.github.io/onda-releases/assets/index-DiAt3g7D.js"></script>
   <link rel="modulepreload" crossorigin href="https://acrazymaninformatic-art.github.io/onda-releases/assets/figures-D2Lae4oa.js">
-  <link rel="modulepreload" crossorigin href="https://acrazymaninformatic-art.github.io/onda-releases/assets/tongue-D1YaIeW9.js">
-  <link rel="stylesheet" crossorigin href="https://acrazymaninformatic-art.github.io/onda-releases/assets/style-CBjwvVCX.css">
+  <link rel="modulepreload" crossorigin href="https://acrazymaninformatic-art.github.io/onda-releases/assets/tongue-BRq78XDy.js">
+  <link rel="stylesheet" crossorigin href="https://acrazymaninformatic-art.github.io/onda-releases/assets/style-Bi_bcNC1.css">
 </head>
 <body>
   <a class="skip" href="#tocar" data-t="skip">Saltar al contenido</a>
@@ -41,7 +41,8 @@
     </nav>
     <select class="lang" aria-label="Idioma" data-t-label="tongue"><option>Español</option></select>
     <div class="dock">
-      <button class="sound" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="p-play" d="M5.5 3.2v13.6L16.5 10z"/><path class="p-stop" d="M4.5 4h4v12h-4zM11.5 4h4v12h-4z"/></svg><span data-t="play">Poner música</span></button>
+      <button class="sound" type="button" aria-label="Parar" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 4h4v12h-4zM11.5 4h4v12h-4z"/></svg></button>
+      <a class="into" href="https://discord.gg/HEzCpYe8wA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg><span data-t="join">Únete al Discord</span><b aria-hidden="true">Discord</b></a>
       <a class="btn small" href="#descargar"><span data-t="get">Descargar</span></a>
     </div>
   </header>
@@ -57,7 +58,7 @@
             <a class="btn line" data-dl="win" href="https://github.com/acrazymaninformatic-art/onda-releases/releases/latest"><span data-t="getWin">Descargar para Windows</span></a>
           </div>
         </div>
-        <button class="pad" type="button" data-pad="song"><span class="cue" data-t="cue">Toca la plancha</span></button>
+        <button class="pad" type="button" data-pad="song" aria-label="Poner música" data-t-label="play"></button>
       </div>
     </section>
 
@@ -80,7 +81,7 @@
           <div class="keys" role="group" aria-label="Notas" data-t-label="keys"></div>
           <p class="note" data-t="kNote">El símbolo de Onda es la figura de un re.</p>
         </div>
-        <div class="pad drag" data-pad="notes" aria-hidden="true"><span class="cue" data-t="cueDrag">Arrastra por la plancha</span></div>
+        <div class="pad drag" data-pad="notes" aria-hidden="true"></div>
       </div>
     </section>
 
