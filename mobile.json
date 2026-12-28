@@ -1,13 +1,13 @@
 {
-  "version": "3.1.3",
-  "number": "3.1.3",
-  "build": 31,
-  "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v3.1.3/onda-3.1.3.apk",
+  "version": "3.1.4",
+  "number": "3.1.4",
+  "build": 32,
+  "apk": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v3.1.4/onda-3.1.4.apk",
   "apkSig": {
-    "version": "3.1.3",
-    "build": 31,
-    "sha256": "c6d26333b430241231ae32c6f8485ce809a068c42fb9739ea55709416684dc91",
-    "sig": "MEUCIAg04bKkKj1OCA7jUYiMn4XtAg8K6oFZ1No8dCsQQ3guAiEA8tOPgcS0J62J7Bfvek+lCN/GpBHFOUWmEFMm27z2hf0="
+    "version": "3.1.4",
+    "build": 32,
+    "sha256": "04c090660c80b451aafd81e876424078b69d8d6728bf0cba881a39097a3196c2",
+    "sig": "MEQCICuOdEVzKzvNasuG2IdO4Y57M3+losB5dNLUJkJIZ3T1AiAZsi7aNvPT3kx5VlxoOOWFj4TaPwH/zR5qCsB3IJdhjQ=="
   },
   "web": {
     "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/mobile-v2.0.8/onda-web-2.0.8.zip",
@@ -16,6 +16,6 @@
     "sha256": "e29f4b037eba1f40d58248b78daf82d4732f4d90fd8210ddb75ea2cd483fcb92",
     "sig": "MEUCICvAP8sO/lpcZdmeWschpkLgGOLNAIwtMZAuvOj7ZxgSAiEA0OvPFVgmSJwj6z9A1U5HF/RZeae8c+Gk3+Tymc+qNcg="
   },
-  "notes": "- «Conseguir Onda» en tu perfil de Discord: quien lo vea puede abrir la canción o instalar Onda. Tú no ves los botones en el tuyo.\n- Discord tiene su propia pantalla en Ajustes: qué se ve, la portada, por dónde va y los botones.\n- «Escuchando Onda» llega al móvil: la canción que suena, en tu perfil de Discord.\n- La web de Onda estrena dirección: ondamusic.web.app.\n- Más de treinta fallos arreglados.",
-  "english": "- “Get Onda” on your Discord profile: whoever sees it can open the song or install Onda. You don’t see the buttons on your own.\n- Discord has its own page in Settings: what shows, the cover, how far along it is and the buttons.\n- “Listening to Onda” comes to the phone: the song that’s playing, on your Discord profile.\n- Onda’s website has a new address: ondamusic.web.app.\n- More than thirty bugs fixed."
+  "notes": "- La canción se abre siempre por su pantalla, no por la letra.\n- Top canciones en Inicio: las 100 del día en tu país según YouTube Music, con las que suben, las que bajan y las nuevas.\n- Toca un aviso y vas a lo que dice: la canción, los pódcast, tu buzón, tu semana… esté Onda abierta o cerrada.\n- Las actualizaciones se instalan desde dentro de Onda y, en Android 12 o superior, casi siempre sin volver a preguntarte.\n- Si Android avisa de que la app puede ser peligrosa, Onda te explica por qué sale y qué tocar.\n- Para seguir usando Onda hay que tener la última versión: decir que no al instalador ya no la aplaza.",
+  "english": "- Top songs on Home: the day’s 100 in your country according to YouTube Music, with what’s going up, what’s going down and what’s new.\n- A song always opens on its own screen, not on the lyrics.\n- Tap a notification and you go to what it says: the song, your podcasts, your mailbox, your week… with Onda open or closed.\n- Updates install from inside Onda and, on Android 12 or later, mostly without asking you again.\n- If Android warns that the app may be harmful, Onda explains why and what to tap.\n- You need the latest version to keep using Onda: saying no to the installer no longer puts it off."
 }
