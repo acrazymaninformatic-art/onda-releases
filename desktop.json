@@ -1,13 +1,13 @@
 {
-  "version": "3.1.3",
-  "notes": "- «Conseguir Onda» en tu perfil de Discord: quien lo vea puede abrir la canción o instalar Onda. Tú no ves los botones en el tuyo.\n- Discord tiene su propia pantalla en Ajustes: qué se ve, la portada, por dónde va y los botones.\n- La web de Onda estrena dirección: ondamusic.web.app.\n- Más de treinta fallos arreglados.",
-  "english": "- “Get Onda” on your Discord profile: whoever sees it can open the song or install Onda. You don’t see the buttons on your own.\n- Discord has its own page in Settings: what shows, the cover, how far along it is and the buttons.\n- Onda’s website has a new address: ondamusic.web.app.\n- More than thirty bugs fixed.",
-  "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/v3.1.3/Onda-Setup-3.1.3.exe",
+  "version": "3.1.4",
+  "notes": "- Pulsa un aviso de Windows y vas a lo que dice: la canción, el pódcast, tu buzón o tu gente.\n- Top canciones en Inicio: las 100 del día en tu país según YouTube Music, con las que suben, las que bajan y las nuevas.\n- Lo que elijas para abrir la canción en el PC ya no cambia cómo se abre en el móvil.",
+  "english": "- Top songs on Home: the day’s 100 in your country according to YouTube Music, with what’s going up, what’s going down and what’s new.\n- Click a Windows notification and you go to what it says: the song, the podcast, your mailbox or your people.\n- How you choose to open a song on the PC no longer changes how it opens on your phone.",
+  "url": "https://github.com/acrazymaninformatic-art/onda-releases/releases/download/v3.1.4/Onda-Setup-3.1.4.exe",
   "sig": {
     "kind": "desktop",
-    "version": "3.1.3",
+    "version": "3.1.4",
     "build": 0,
-    "sha256": "8e19f3b0c7f1d7280a44dc68f6e416e29772df497d5d974239b46ad7b64f7d40",
-    "sig": "MEUCIEtmOx0VTWJ9aSH0eFa3S1mDZtFbrt8DytDYAtdjHSR+AiEA0hAmp6LMwJHGxwgBcf8wKh8gmEYRtCDWZVRbV0oLx4U="
+    "sha256": "f4206cca4079b84fecd07de8dbe77aad571f9d484f32a3731e772ff87c9f9c5b",
+    "sig": "MEYCIQClt4xNfSkBxTsU7IL/N3W14FU8z+IT9aoylRdPGYvvXQIhAK1+D85gutwylEXgaoUDlra1YGEDHzkScK+k5p8a7AvW"
   }
 }
